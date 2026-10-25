@@ -473,9 +473,19 @@
   }
   @keyframes blink { 50% { opacity: 0; } }
 
-  .hero-cta {
+  .hero-actions {
     margin-top: 40px;
-    display: inline-block;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     background: var(--accent);
     color: var(--accent-contrast);
     font-size: 16px;
@@ -483,7 +493,13 @@
     text-decoration: none;
     padding: 12px 30px;
     border-radius: var(--radius-pill);
-    transition: background .2s ease, transform .2s ease;
+    transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .hero-cta-secondary {
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--hairline-strong);
+    box-shadow: var(--shadow-rest);
   }
   .hero-cta:active { transform: scale(.98); }
 
@@ -506,7 +522,7 @@
   .hero-greeting       { animation: heroIn  .8s .10s cubic-bezier(.25,.8,.3,1) both; }
   .hero h1             { animation: heroIn  .8s .20s cubic-bezier(.25,.8,.3,1) both; }
   .typing-line         { animation: heroIn  .8s .38s cubic-bezier(.25,.8,.3,1) both; }
-  .hero-cta            { animation: heroFade .9s .55s ease both; }
+  .hero-actions        { animation: heroFade .9s .55s ease both; }
   .hero-scroll-hint    { animation: heroFade .8s .50s ease both, hintFloat 2.2s 1.4s ease-in-out infinite; }
   @keyframes heroIn {
     from { opacity: 0; transform: translateY(18px); }
@@ -727,6 +743,7 @@
                   0 12px 36px var(--glow);
     }
     .hero-cta:hover { background: var(--accent-2); transform: scale(1.03); }
+    .hero-cta-secondary:hover { color: var(--accent); background: var(--card); border-color: var(--accent); }
     .skill-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
     .tag:hover {
       background: var(--accent);
@@ -763,6 +780,26 @@
   }
   .reveal.visible { opacity: 1; transform: none; }
 
+  /* ============ 外链与屏幕阅读器辅助 ============ */
+  .external-icon {
+    width: 13px;
+    height: 13px;
+    flex: none;
+    vertical-align: -2px;
+  }
+  .hero-cta .external-icon { width: 15px; height: 15px; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
   /* ============ 焦点可达性 ============ */
   a:focus-visible, button:focus-visible {
     outline: 3px solid var(--accent);
@@ -782,20 +819,9 @@
     .section-scroll-hint { display: block; }
   }
 
-  @media (max-width: 640px) {
+  /* 新增第 7 个导航项后，中等宽度先折叠菜单；其他布局仍保留 640px 断点 */
+  @media (max-width: 900px) {
     .hamburger { display: flex; }
-    /* 主题切换器：收窄到单字宽度 */
-    .theme-toggle { --tt-w: 34px; }
-    /* 语言切换按钮：同步收窄 */
-    .lang-btn { height: 30px; min-width: 38px; padding: 0 9px; font-size: 12px; }
-    /* 藏掉原文字（暖纸/简白/暗色），改用 data-short 单字显示 */
-    .tt-opt { font-size: 0; padding: 4px 0; }
-    .tt-opt::before { content: attr(data-short); font-size: 11px; }
-    html[lang="en"] .tt-opt::before { font-size: 9px; }
-    /* 压缩导航内距，为切换器腾出空间 */
-    .nav-inner { padding: 0 16px; }
-    .nav-actions { gap: 8px; }
-
     .nav-links {
       position: absolute;
       top: 100%; left: 0; right: 0;
@@ -836,11 +862,28 @@
     .nav-links.open li:nth-child(4) { transition-delay: .16s; }
     .nav-links.open li:nth-child(5) { transition-delay: .20s; }
     .nav-links.open li:nth-child(6) { transition-delay: .24s; }
+    .nav-links.open li:nth-child(7) { transition-delay: .28s; }
     /* 暗色下加深面板阴影，否则黑阴影在深底上不可见 */
     [data-theme="dark"] .nav-links { box-shadow: 0 8px 24px rgba(0, 0, 0, .6); }
     .nav-links a { display: block; padding: 14px 22px; font-size: 15px; }
+  }
+
+  @media (max-width: 640px) {
+    /* 主题切换器：收窄到单字宽度 */
+    .theme-toggle { --tt-w: 34px; }
+    /* 语言切换按钮：同步收窄 */
+    .lang-btn { height: 30px; min-width: 38px; padding: 0 9px; font-size: 12px; }
+    /* 藏掉原文字（暖纸/简白/暗色），改用 data-short 单字显示 */
+    .tt-opt { font-size: 0; padding: 4px 0; }
+    .tt-opt::before { content: attr(data-short); font-size: 11px; }
+    html[lang="en"] .tt-opt::before { font-size: 9px; }
+    /* 压缩导航内距，为切换器腾出空间 */
+    .nav-inner { padding: 0 16px; }
+    .nav-actions { gap: 8px; }
 
     .hero { min-height: 88vh; padding: 120px 20px 70px; }
+    .hero-actions { flex-direction: column; }
+    .hero-actions .hero-cta { width: min(100%, 280px); }
     .hero h1 { max-width: none; }
     section { padding: 76px 20px; }
     .info-grid { grid-template-columns: 1fr; }
@@ -1005,6 +1048,7 @@
       <li><a href="#edu" data-i18n="nav.edu">教育</a></li>
       <li><a href="#skills" data-i18n="nav.daily">日常</a></li>
       <li><a href="#photos" data-i18n="nav.photos">照片</a></li>
+      <li><a href="portfolio/index.html" target="_blank" rel="noopener"><span data-i18n="nav.portfolio">作品集</span><svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg><span class="sr-only" data-i18n="external.new_tab">（新标签页打开）</span></a></li>
       <li><a href="#contact" data-i18n="nav.contact">联系</a></li>
     </ul>
     <div class="nav-actions">
@@ -1030,7 +1074,10 @@
   <p class="hero-greeting" id="greeting">你好 👋</p>
   <h1 data-i18n-html="hero.title">学一点，做一点，<br>离想做的事近一点。</h1>
   <p class="typing-line" aria-label="个人标语"><span id="typing"></span><span class="cursor" aria-hidden="true">|</span></p>
-  <a class="hero-cta" href="#about" data-i18n="hero.cta">认识一下我</a>
+  <div class="hero-actions">
+    <a class="hero-cta" href="#about" data-i18n="hero.cta">认识一下我</a>
+    <a class="hero-cta hero-cta-secondary" href="portfolio/index.html" target="_blank" rel="noopener"><span data-i18n="hero.portfolio_cta">看看作品</span><svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg><span class="sr-only" data-i18n="external.new_tab">（新标签页打开）</span></a>
+  </div>
   <span class="hero-scroll-hint" aria-hidden="true">⌄</span>
 </header>
 
@@ -1257,6 +1304,7 @@
     'nav.edu':      { zh: '教育', en: 'Education' },
     'nav.daily':    { zh: '日常', en: 'Interests' },
     'nav.photos':   { zh: '照片', en: 'Photos' },
+    'nav.portfolio':{ zh: '作品集', en: 'Portfolio' },
     'nav.contact':  { zh: '联系', en: 'Contact' },
     'theme.light':  { zh: '简白', en: 'Light' },
     'theme.paper':  { zh: '暖纸', en: 'Paper' },
@@ -1264,6 +1312,8 @@
     'hero.avatar':  { zh: '黎', en: 'L' },
     'hero.title':   { zh: '学一点，做一点，<br>离想做的事近一点。', en: 'Learn a little, build a little,<br>get a little closer.' },
     'hero.cta':     { zh: '认识一下我', en: 'Get to know me' },
+    'hero.portfolio_cta': { zh: '看看作品', en: 'View portfolio' },
+    'external.new_tab': { zh: '（新标签页打开）', en: ' (opens in a new tab)' },
     'about.title':  { zh: '关于我', en: 'About Me' },
     'about.p1':     { zh: '黎同学，汕头大学 2026 级生物医学工程，大一。', en: 'Li — a freshman in Biomedical Engineering at Shantou University (Class of 2026).' },
     'about.p2':     { zh: '对这个专业有兴趣，更喜欢能动手的那部分。', en: "I'm into my major, especially the hands-on side of it." },

@@ -35,6 +35,27 @@
     });
   }
 
+  /* 摄影页窄屏是横向轨道：Tab 到只露一角的下一张时，浏览器认为「已部分可见」就不滚，
+     焦点会落到屏幕外。这里补一次对齐；桌面是栅格、没有横向溢出，直接跳过。 */
+  (function () {
+    var rail = document.querySelector('.photo-gallery');
+    if (!rail || !rail.addEventListener) return;
+    rail.addEventListener('focusin', function (event) {
+      var target = event.target;
+      var item = target && target.closest ? target.closest('.photo-item') : null;
+      if (!item || rail.scrollWidth <= rail.clientWidth + 1) return;
+      /* 鼠标点开也触发 focus，但不是键盘导航，不跟着滚 */
+      if (target.matches) {
+        try { if (!target.matches(':focus-visible')) return; } catch (err) {}
+      }
+      item.scrollIntoView({
+        inline: 'start',
+        block: 'nearest',
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+      });
+    });
+  })();
+
   /* 摄影大图：原生 dialog 渐进增强；不支持时保留原图链接。 */
   var dialog = document.getElementById('photo-dialog');
   var dialogImage = document.getElementById('dialog-image');

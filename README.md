@@ -7,7 +7,8 @@
 ## 说明
 
 - `index.html` — 主页源文件（单文件，无外部依赖）
-- `portfolio/` — 独立作品集子站；当前入口为本地相对路径 `portfolio/index.html`，待 GitHub Pages 地址启用后再更新公开链接
+- `portfolio/` — 独立作品集子站，尚未完工；主页的「作品集」「看看作品」两个入口暂时指向 `coming-soon.html`。上线时把 `index.html` 里这两处 `href` 改回 `portfolio/index.html`，再删掉占位页
+- `coming-soon.html` — 作品集的临时占位页（继承主站主题与语言，`noindex`）
 - `photos/` — 摄影原图；作品集内的展示图为派生 WebP，不覆盖原图
 - `.nojekyll` — 关闭 Jekyll 处理，确保静态文件原样发布
 

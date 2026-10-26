@@ -20,16 +20,6 @@
 </head>
 <body id="top">
   <a class="skip-link" href="#main">跳到正文</a>
-  <header class="site-header">
-    <div class="header-inner wrap">
-      <a class="brand" href="index.html" aria-label="黎同学的作品集首页"><strong>黎同学</strong><span>作品集</span></a>
-      <nav class="site-nav" aria-label="作品集导航">
-        <a href="#work">作品</a>
-        <a href="#contact">联系</a>
-        <a href="../index.html">返回主页</a>
-      </nav>
-    </div>
-  </header>
 
   <main id="main">
     <div class="hero-stage">
@@ -44,24 +34,15 @@
       </div>
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <h1 id="hero-title">做点页面，<br>也留住一些光。</h1>
-          <p class="hero-lead">黎同学，生物医学工程大一。喜欢科技、AI 和摄影。</p>
-          <p class="hero-note">一个个人主页，三张实拍照片。先从做过的开始。</p>
-          <a class="text-link" href="#work">看两件作品</a>
+          <h1 id="hero-title"><span class="type-line"><span class="type-text">你好，</span></span><span class="type-line"><span class="type-text">我是黎同学。</span></span></h1>
         </div>
-        <a class="crop-link" href="projects/photography/index.html" aria-label="打开摄影选集：三张，沿途的光">
-          <figure>
-            <div class="crop-frame">
-              <img src="assets/images/hk-sunset-960.webp"
-                   srcset="assets/images/hk-sunset-480.webp 480w, assets/images/hk-sunset-960.webp 960w"
-                   sizes="(max-width: 800px) calc(100vw - 40px), 390px"
-                   width="960" height="1280"
-                   alt="香港海边，落日靠近山脊，前景是道路、护栏和停车标志"
-                   loading="eager" decoding="async" fetchpriority="high">
-            </div>
-            <figcaption class="crop-caption"><span>香港海边落日</span><span>进入摄影选集</span></figcaption>
-          </figure>
-        </a>
+        <nav class="site-nav hero-nav" aria-label="作品集导航">
+          <span class="hero-nav-group">
+            <a href="#work">作品 <span aria-hidden="true">↓</span></a>
+            <a href="#contact">联系</a>
+          </span>
+          <a href="../index.html">返回主页</a>
+        </nav>
       </section>
     </div>
 
@@ -84,9 +65,11 @@
               <a class="text-link" href="projects/personal-site/index.html">查看这个案例</a>
             </div>
             <a class="project-visual" href="projects/personal-site/index.html" aria-label="查看个人主页项目详情">
-              <img class="site-cover" src="assets/images/personal-site-desktop.webp"
-                   width="1440" height="1000" loading="lazy" decoding="async"
-                   alt="个人主页简白主题首屏，包含头像、介绍和两个操作按钮">
+              <span class="visual-frame">
+                <img class="site-cover" src="assets/images/personal-site-desktop.webp"
+                     width="1440" height="1000" loading="lazy" decoding="async"
+                     alt="个人主页简白主题首屏，包含头像、介绍和两个操作按钮">
+              </span>
             </a>
           </article>
 
@@ -102,18 +85,18 @@
               <a class="text-link" href="projects/photography/index.html">打开摄影选集</a>
             </div>
             <a class="project-visual photo-triptych" href="projects/photography/index.html" aria-label="打开三张摄影选集">
-              <img src="assets/images/hk-sunset-480.webp"
+              <span class="visual-frame"><img src="assets/images/hk-sunset-480.webp"
                    srcset="assets/images/hk-sunset-480.webp 480w, assets/images/hk-sunset-960.webp 960w"
                    sizes="(max-width: 800px) 31vw, 250px" width="480" height="640"
-                   alt="香港海边的落日与道路" loading="lazy" decoding="async">
-              <img src="assets/images/sea-sunset-480.webp"
+                   alt="香港海边的落日与道路" loading="lazy" decoding="async"></span>
+              <span class="visual-frame"><img src="assets/images/sea-sunset-480.webp"
                    srcset="assets/images/sea-sunset-480.webp 480w, assets/images/sea-sunset-960.webp 960w"
                    sizes="(max-width: 800px) 31vw, 250px" width="480" height="640"
-                   alt="海面、沿岸建筑与粉红晚霞" loading="lazy" decoding="async">
-              <img src="assets/images/jiangnan-canal-480.webp"
+                   alt="海面、沿岸建筑与粉红晚霞" loading="lazy" decoding="async"></span>
+              <span class="visual-frame"><img src="assets/images/jiangnan-canal-480.webp"
                    srcset="assets/images/jiangnan-canal-480.webp 480w, assets/images/jiangnan-canal-960.webp 960w"
                    sizes="(max-width: 800px) 31vw, 250px" width="480" height="640"
-                   alt="绿树和白墙建筑之间的江南水道" loading="lazy" decoding="async">
+                   alt="绿树和白墙建筑之间的江南水道" loading="lazy" decoding="async"></span>
             </a>
           </article>
         </div>

@@ -20,6 +20,11 @@
 <script>
   /* 主题记忆：进入页面先恢复上次选择，避免闪烁；未选择过则用默认主题（简白） */
   (function () {
+    /* 渐进增强的总开关：.reveal 的初始隐藏只挂在 html.js 上。
+       脚本被禁用、被策略拦截或本段抛错时，这个类不会出现，
+       正文就保持原生可见，而不是留下一整片透明区域。 */
+    document.documentElement.classList.add('js');
+
     var DEFAULT_THEME = 'apple';
     var t = null;
     try { t = localStorage.getItem('intro-theme'); } catch (e) {}
@@ -772,13 +777,51 @@
   }
 
   /* ============ 滚动渐入 ============ */
-  .reveal {
+  /* 景深入场：从「虚焦 + 略小 + 下移」收到清晰，标题 → 导语 → 内容块逐层 70ms 递进。
+     位移用独立的 translate / scale 属性，不用 transform：卡片自身有 transform 的悬停抬升，
+     属性分开才不会互相覆盖。
+     filter 只在入场这一瞬间存在（结束后回到 none），不给静止状态留滤镜层。
+     所有规则都挂在 html.js 上，脚本没跑时内容保持原生可见。 */
+  html.js .reveal > * {
     opacity: 0;
-    transform: translateY(26px);
-    transition: opacity .7s cubic-bezier(.22, 1, .36, 1),
-                transform .7s cubic-bezier(.22, 1, .36, 1);
+    translate: 0 28px;
+    scale: .97;
+    filter: blur(5px);
+    transition: opacity .8s cubic-bezier(.22, 1, .36, 1),
+                translate .8s cubic-bezier(.22, 1, .36, 1),
+                scale .8s cubic-bezier(.22, 1, .36, 1),
+                filter .8s cubic-bezier(.22, 1, .36, 1);
   }
-  .reveal.visible { opacity: 1; transform: none; }
+  html.js .reveal > :nth-child(2) { transition-delay: 70ms; }
+  html.js .reveal > :nth-child(3) { transition-delay: 140ms; }
+  html.js .reveal > :nth-child(4) { transition-delay: 210ms; }
+  html.js .reveal.visible > * { opacity: 1; translate: 0 0; scale: 1; filter: none; }
+
+  /* 卡片网格：整块不做淡入、位移和模糊，只在 .visible 时立刻显形，
+     由每张卡片自己错峰 —— 两级同时动会叠成两倍的位移，反而糊成一团。
+     大面积的 grid 也不进滤镜，避免整块模糊带来的合成开销。 */
+  html.js .reveal > .photo-grid,
+  html.js .reveal > .skill-grid {
+    translate: none;
+    scale: none;
+    filter: none;
+    transition: none;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; translate: 0 18px; scale: .95; filter: blur(6px); }
+    to   { opacity: 1; translate: 0 0; scale: 1; filter: none; }
+  }
+  /* 这里用 animation 而不是 transition：不碰卡片原有的 transform 悬停过渡。
+     fill-mode: both 让延迟期间就停在起始帧，卡片不会先闪一下再进场。 */
+  html.js .reveal.visible .photo-item,
+  html.js .reveal.visible .skill-card { animation: cardIn .65s cubic-bezier(.22, 1, .36, 1) both; }
+  html.js .reveal.visible .photo-item:nth-child(1),
+  html.js .reveal.visible .skill-card:nth-child(1) { animation-delay: 140ms; }
+  html.js .reveal.visible .photo-item:nth-child(2),
+  html.js .reveal.visible .skill-card:nth-child(2) { animation-delay: 200ms; }
+  html.js .reveal.visible .photo-item:nth-child(3),
+  html.js .reveal.visible .skill-card:nth-child(3) { animation-delay: 260ms; }
 
   /* ============ 外链与屏幕阅读器辅助 ============ */
   .external-icon {
@@ -801,10 +844,12 @@
   }
 
   /* ============ 焦点可达性 ============ */
+  /* 只描边，不碰 border-radius：outline 会自动跟随元素自身的圆角，
+     胶囊按钮保持胶囊。早先这里写过 border-radius: 8px，本意是给描边收圆，
+     实际把 .hero-cta / .contact-chip / .lang-btn / .tt-opt 的胶囊一起掰成了圆角矩形。 */
   a:focus-visible, button:focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 3px;
-    border-radius: 8px;
   }
 
   /* ============ 移动端交互适配 ============ */
@@ -933,6 +978,9 @@
     transition: transform .25s ease, box-shadow .25s ease, background-color .35s ease;
   }
   .photo-item img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+  /* 图片外层的链接：display:block 消掉行内元素的 baseline 空隙（本文件没有全局 img 规则兜底）；
+     圆角与卡片一致，焦点环才会贴着卡片，而不是在外面画一个直角方框。 */
+  .photo-link { display: block; border-radius: var(--radius-surface); }
 
   /* ============ Lightbox ============ */
   .lightbox {
@@ -1008,8 +1056,8 @@
      本按钮的背景色本身就是 var(--accent)，两者同色 → 按钮外面会再套一圈
      同色空心环、中间还夹 3px 遮罩，即「圆外一圈边框」。
      open() 会主动 focus() 本按钮，所以每次打开必然命中。
-     这里以更高优先级 (0,2,1) 覆盖掉该规则的全部三项：去掉描边、并锁死正圆
-     （原规则里的 border-radius: 8px 是历史上「先方后圆」的元凶）。 */
+     这里覆盖掉描边；border-radius 的锁死保留 —— 全局规则已不再改圆角，
+     但正圆是这个按钮的硬需求，留一行防回归。 */
   button.lightbox-close,
   button.lightbox-close:focus,
   button.lightbox-close:focus-visible {
@@ -1032,7 +1080,8 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     * { animation: none !important; transition: none !important; }
-    .reveal { opacity: 1; transform: none; }
+    /* 动效全关了，隐藏态必须一并撤销，否则内容永远停在透明 + 模糊 */
+    html.js .reveal > * { opacity: 1; translate: none; scale: none; filter: none; }
   }
 </style>
 </head>
@@ -1201,19 +1250,25 @@
     <p class="section-lead" data-i18n="photos.lead">随手拍下的一些画面，点开可以看大图。</p>
     <div class="photo-grid" id="photoGrid">
       <figure class="photo-item">
-        <img src="photos/01-20260723-hk-sunset.jpg" alt="HK落日"
-             data-i18n-photo-alt="photos.p1_alt" data-i18n-photo-title="photos.p1_title"
-             loading="lazy" decoding="async" width="1536" height="2048">
+        <a class="photo-link" href="photos/01-20260723-hk-sunset.jpg">
+          <img src="photos/01-20260723-hk-sunset.jpg" alt="HK落日"
+               data-i18n-photo-alt="photos.p1_alt" data-i18n-photo-title="photos.p1_title"
+               loading="lazy" decoding="async" width="1536" height="2048">
+        </a>
       </figure>
       <figure class="photo-item">
-        <img src="photos/02-20260709-sea-sunset.jpg" alt="海上晚霞"
-             data-i18n-photo-alt="photos.p2_alt" data-i18n-photo-title="photos.p2_title"
-             loading="lazy" decoding="async" width="1536" height="2048">
+        <a class="photo-link" href="photos/02-20260709-sea-sunset.jpg">
+          <img src="photos/02-20260709-sea-sunset.jpg" alt="海上晚霞"
+               data-i18n-photo-alt="photos.p2_alt" data-i18n-photo-title="photos.p2_title"
+               loading="lazy" decoding="async" width="1536" height="2048">
+        </a>
       </figure>
       <figure class="photo-item">
-        <img src="photos/03-20260621-jiangnan-canal.jpg" alt="江南水道"
-             data-i18n-photo-alt="photos.p3_alt" data-i18n-photo-title="photos.p3_title"
-             loading="lazy" decoding="async" width="1536" height="2048">
+        <a class="photo-link" href="photos/03-20260621-jiangnan-canal.jpg">
+          <img src="photos/03-20260621-jiangnan-canal.jpg" alt="江南水道"
+               data-i18n-photo-alt="photos.p3_alt" data-i18n-photo-title="photos.p3_title"
+               loading="lazy" decoding="async" width="1536" height="2048">
+        </a>
       </figure>
     </div>
   </div>
@@ -1536,12 +1591,23 @@
 
   /* ===== 滚动渐入（尊重减少动态偏好） ===== */
   (function () {
+    /* 老浏览器没有 IntersectionObserver 时直接全部显形：内容必须可见；
+       顺带把这层异常挡在 IIFE 里，别让它把后面的邮箱、灯箱、爱心一起带走。 */
+    if (!('IntersectionObserver' in window)) {
+      $$('.reveal').forEach(function (el) { el.classList.add('visible'); });
+      return;
+    }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
       });
-    }, { threshold: 0.12 });
+    }, {
+      /* 只在目标进入视口约 8% 之后才开演：贴着屏幕最下沿就启动的话，
+         等用户真正滚到它，动画早播完了。 */
+      threshold: 0,
+      rootMargin: '0px 0px -8% 0px'
+    });
     $$('.reveal').forEach(function (el) { io.observe(el); });
   })();
 
@@ -1550,17 +1616,6 @@
     var chip = $('#mail-chip');
     var parts = ['26krli', 'stu.edu', 'cn'];
     chip.href = 'mai' + 'lto:' + parts[0] + '@' + parts[1] + '.' + parts[2];
-  })();
-
-  /* ===== 刷新后清除 URL 中的井号锚点，回到页面顶部 ===== */
-  (function () {
-    if (!location.hash) return;
-    try {
-      history.replaceState(null, '', location.pathname + location.search);
-    } catch (e) {
-      /* file:// 等环境下 replaceState 可能受限，忽略即可 */
-    }
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   })();
 
   /* ===== 点击爱心（仅桌面/指针设备；颜色跟随主题 --accent） ===== */
@@ -1642,8 +1697,10 @@
       return box.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
     }
 
-    function open(src, alt, altKey, titleKey) {
-      lastFocus = document.activeElement;
+    function open(src, alt, altKey, titleKey, trigger) {
+      /* 优先用调用方传进来的链接：Safari 点链接不会让它获得焦点，
+         只读 document.activeElement 会记成 <body>，关闭后就回不到图片上。 */
+      lastFocus = trigger || document.activeElement;
       img.src = src;
       img.alt = alt || '';
       img.setAttribute('data-title-key', titleKey || '');
@@ -1670,11 +1727,17 @@
     }
 
     grid.addEventListener('click', function (e) {
+      /* 中键和带修饰键的点击交给浏览器原生行为：新标签/新窗口打开原图。 */
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       var t = e.target;
-      if (t && t.tagName === 'IMG') {
-        open(t.getAttribute('src'), t.alt,
-             t.getAttribute('data-i18n-photo-alt'), t.getAttribute('data-i18n-photo-title'));
-      }
+      var link = t && t.closest ? t.closest('a.photo-link') : null;
+      if (!link || !grid.contains(link)) return;
+      var img = link.querySelector('img');
+      if (!img) return;
+      e.preventDefault();
+      open(img.getAttribute('src'), img.alt,
+           img.getAttribute('data-i18n-photo-alt'), img.getAttribute('data-i18n-photo-title'),
+           link);
     });
     closeBtn.addEventListener('click', close);
     /* 点遮罩空白不再关闭大图：全屏容器的 padding-top 安全区（图片上方那条 84px）

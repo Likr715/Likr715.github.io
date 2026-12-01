@@ -2,7 +2,7 @@
 
 黎同学的个人主页。
 
-使用 GitHub Pages 托管，访问地址：**https://likr715.github.io**
+使用 GitHub Pages 托管，访问地址：**<https://likr715.github.io>**
 
 ## 说明
 

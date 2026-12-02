@@ -35,4 +35,10 @@ npm run check    # 类型与模板检查
 
 ## 部署
 
-尚未接入。构建产物在 `dist/`，需要时可在 GitHub Actions 里跑 `npm run build` 后发布，或手动提交产物。
+`.github/workflows/deploy.yml` 会在推送到 `main` 时自动执行 `npm ci` → `npm run check` → `npm run build`，把 `dist/` 作为 Pages 制品发布。`dist/` 不提交进仓库。
+
+**首次启用需要手动改一次仓库设置**：Settings → Pages → Build and deployment → Source 选 **GitHub Actions**。
+
+注意：本站是"用户站点"（仓库名 `Likr715.github.io`），站点位于域名根目录，所以不需要配 `base`；换成项目子路径才需要。
+
+改动只在 `astro-migration` 分支上时不会触发部署，`main` 仍发布旧版静态站。

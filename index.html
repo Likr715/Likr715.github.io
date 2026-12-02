@@ -995,18 +995,26 @@
   }
 
   /* ============ Lightbox ============ */
+  /* 遮罩是 fixed，会被布局视口裁在滚动条槽位左侧，那 15px 只能由画布自己补：
+     灯箱打开时把 html 底色临时调成「遮罩压在页面底色上」的混合值，
+     右侧才不会漏出一条亮边。与遮罩共用 .28s，开合时颜色一起变。 */
+  html { transition: background-color .28s ease; }
+  html.lb-open { background: #262626; background: color-mix(in srgb, #000 82%, var(--bg)); }
+
   .lightbox {
     position: fixed; inset: 0; z-index: 400;
     display: flex; align-items: center; justify-content: center;
     /* 顶部 84 = 关闭按钮安全区：18+44=62，再留 22 间距，保证任何视口高度下
        图片顶边都不会侵入按钮区（移动端视口矮时尤其关键）；左右下 24 与原值一致 */
     padding: 84px 24px 24px;
-    /* 清掉 html 的左内边距，让遮罩真正铺满视口。
-       .lightbox 是 position:fixed 且已声明 inset:0，等价于「只改视觉、不影响布局」。 */
-    left: calc(-1 * 15px);
-    /* 滚动条随 html 的 overflow:hidden 一并不见时，遮罩会有约 15px 的横向抖动；
-       让它自己保留一格滚动条槽位即可抵消（与上面的 left 负偏移相互抵消）。 */
-    overflow-y: scroll;
+    /* 铺满「窗口」而不是「布局视口」：fixed 元素的包含块比窗口窄一条滚动条的宽度，
+       单靠 100vw 在这里也拿不到那 15px（启用 scrollbar-gutter 后它等于布局视口）。
+       由脚本量出差值写进 --lb-gutter：遮罩右侧不漏白边，内容也正好在窗口里居中。 */
+    left: 0; right: auto; width: calc(100% + var(--lb-gutter, 0px));
+    /* auto 而不是 scroll：不超高时就不该占滚动条槽位。
+       早先用 scroll 常驻槽位抵消关闭滚动时的抖动，但那是页面级 scrollbar-gutter
+       的职责，两层补偿叠加反而把图片挤偏了 22.5px。 */
+    overflow-y: auto;
     /* 容器自身不做透明度过渡：opacity < 1 会把整个子树压成一个合成层，
        关闭按钮的圆角在首次合成时可能被按矩形裁剪（Chromium 已知现象）。
        遮罩底色、背景模糊与淡入淡出全部下放到 ::before 与 .lightbox-img。 */
@@ -1263,23 +1271,29 @@
     <div class="photo-grid" id="photoGrid">
       <figure class="photo-item">
         <a class="photo-link" href="photos/01-20260723-hk-sunset.jpg">
-          <img src="photos/01-20260723-hk-sunset.jpg" alt="HK落日"
+          <img src="photos/01-20260723-hk-sunset-960.webp"
+               srcset="photos/01-20260723-hk-sunset-480.webp 480w, photos/01-20260723-hk-sunset-960.webp 960w"
+               sizes="(max-width: 640px) 46vw, 300px" alt="HK落日"
                data-i18n-photo-alt="photos.p1_alt" data-i18n-photo-title="photos.p1_title"
-               loading="lazy" decoding="async" width="1536" height="2048">
+               loading="lazy" decoding="async" width="960" height="1280">
         </a>
       </figure>
       <figure class="photo-item">
         <a class="photo-link" href="photos/02-20260709-sea-sunset.jpg">
-          <img src="photos/02-20260709-sea-sunset.jpg" alt="海上晚霞"
+          <img src="photos/02-20260709-sea-sunset-960.webp"
+               srcset="photos/02-20260709-sea-sunset-480.webp 480w, photos/02-20260709-sea-sunset-960.webp 960w"
+               sizes="(max-width: 640px) 46vw, 300px" alt="海上晚霞"
                data-i18n-photo-alt="photos.p2_alt" data-i18n-photo-title="photos.p2_title"
-               loading="lazy" decoding="async" width="1536" height="2048">
+               loading="lazy" decoding="async" width="960" height="1280">
         </a>
       </figure>
       <figure class="photo-item">
         <a class="photo-link" href="photos/03-20260621-jiangnan-canal.jpg">
-          <img src="photos/03-20260621-jiangnan-canal.jpg" alt="江南水道"
+          <img src="photos/03-20260621-jiangnan-canal-960.webp"
+               srcset="photos/03-20260621-jiangnan-canal-480.webp 480w, photos/03-20260621-jiangnan-canal-960.webp 960w"
+               sizes="(max-width: 640px) 46vw, 300px" alt="江南水道"
                data-i18n-photo-alt="photos.p3_alt" data-i18n-photo-title="photos.p3_title"
-               loading="lazy" decoding="async" width="1536" height="2048">
+               loading="lazy" decoding="async" width="960" height="1280">
         </a>
       </figure>
     </div>
@@ -1684,6 +1698,15 @@
 
     var lastFocus = null;
 
+    /* 量出「窗口宽度 − 布局视口宽度」= 滚动条槽位，供 .lightbox 补齐宽度。
+       打开时页面滚动被锁、滚动条是否消失会改变布局视口，所以打开时再量一次。 */
+    function syncGutter() {
+      var gutter = Math.max(0, window.innerWidth - document.body.clientWidth);
+      document.documentElement.style.setProperty('--lb-gutter', gutter + 'px');
+    }
+    syncGutter();
+    window.addEventListener('resize', syncGutter);
+
     /* 焦点陷阱：遮罩声明了 aria-modal，Tab 就必须出不去。
        现代浏览器额外用 inert 冻结背景（不支持的浏览器靠下面的 Tab 循环兜底）。 */
     var INERT_OK = typeof HTMLElement !== 'undefined' && 'inert' in HTMLElement.prototype;
@@ -1709,11 +1732,25 @@
       return box.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
     }
 
-    function open(src, alt, altKey, titleKey, trigger) {
+    /* 灯箱最终要显示的原图地址。close() 会清空它，
+       避免「快速换一张」或「还没加载完就关掉」时被迟到的加载覆盖。 */
+    var pendingFull = '';
+
+    function open(fullSrc, thumbSrc, alt, altKey, titleKey, trigger) {
       /* 优先用调用方传进来的链接：Safari 点链接不会让它获得焦点，
          只读 document.activeElement 会记成 <body>，关闭后就回不到图片上。 */
       lastFocus = trigger || document.activeElement;
-      img.src = src;
+      /* 先铺已缓存的缩略图：点开立刻有画面，不再是一块空白；
+         原图在后台加载，到了再无缝换上（两者同为 3:4，不会跳尺寸）。 */
+      img.src = thumbSrc;
+      pendingFull = fullSrc || '';
+      if (fullSrc && fullSrc !== thumbSrc) {
+        var probe = new Image();
+        probe.onload = function () {
+          if (pendingFull === fullSrc) img.src = fullSrc;
+        };
+        probe.src = fullSrc;
+      }
       img.alt = alt || '';
       img.setAttribute('data-title-key', titleKey || '');
       /* 把图集的 alt key 也带上：语言切换时 render() 的 [data-i18n-photo-alt] 循环会同步它 */
@@ -1722,7 +1759,9 @@
       caption.textContent = (titleKey && I18N[titleKey]) ? I18N[titleKey][isEn ? 'en' : 'zh'] : '';
       box.classList.add('open');
       box.setAttribute('aria-hidden', 'false');
+      document.documentElement.classList.add('lb-open');
       document.body.style.overflow = 'hidden';
+      syncGutter();
       setBackgroundInert(true);
       /* 按钮基态是 visibility: hidden，先强制样式刷新，确保它已可见再聚焦（否则 focus() 会静默失败） */
       void closeBtn.offsetWidth;
@@ -1731,10 +1770,12 @@
     function close() {
       box.classList.remove('open');
       box.setAttribute('aria-hidden', 'true');
+      document.documentElement.classList.remove('lb-open');
       document.body.style.overflow = '';
       setBackgroundInert(false);
       img.removeAttribute('data-title-key');
       img.removeAttribute('data-i18n-photo-alt');
+      pendingFull = '';
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
 
@@ -1747,9 +1788,26 @@
       var img = link.querySelector('img');
       if (!img) return;
       e.preventDefault();
-      open(img.getAttribute('src'), img.alt,
+      /* 占位图用 currentSrc：那是浏览器实际选中、已经在缓存里的那一档，
+         换 src（960）反而可能再拉一次。 */
+      open(link.getAttribute('href'), img.currentSrc || img.getAttribute('src'), img.alt,
            img.getAttribute('data-i18n-photo-alt'), img.getAttribute('data-i18n-photo-title'),
            link);
+    });
+
+    /* 悬停或键盘聚焦时预取原图：不悬停的人不花这份流量，
+       点开时原图通常已经在缓存里。缩略图占位保证万一没预取到也不空白。 */
+    function prefetch(link) {
+      if (link.getAttribute('data-prefetched')) return;
+      var full = link.getAttribute('href');
+      if (!full) return;
+      link.setAttribute('data-prefetched', '1');
+      var probe = new Image();
+      probe.src = full;
+    }
+    Array.prototype.forEach.call(grid.querySelectorAll('a.photo-link'), function (link) {
+      link.addEventListener('mouseenter', function () { prefetch(link); });
+      link.addEventListener('focus', function () { prefetch(link); });
     });
     closeBtn.addEventListener('click', close);
     /* 点遮罩空白不再关闭大图：全屏容器的 padding-top 安全区（图片上方那条 84px）

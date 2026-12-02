@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import type { PointerEvent as ReactPointerEvent } from 'react';
 
 import { I18N } from '../data/i18n';
 import type { Lang } from '../data/i18n';
@@ -33,10 +34,16 @@ export default function PhotoLightbox() {
   const [isOpen, setIsOpen] = useState(false);
 
   const boxRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const lastFocusRef = useRef<HTMLElement | null>(null);
   const pendingFullRef = useRef('');
   const sequenceRef = useRef(0);
+
+  /* 手势关闭：按住图片往下拖，超过阈值就关，否则弹回。
+     用独立的 translate 属性承载位移，transform 留给进场的缩放，两者互不覆盖。 */
+  const dragRef = useRef<{ startY: number; dy: number } | null>(null);
+  const DRAG_CLOSE_PX = 90;
 
   /* 遮罩是 fixed，量不到滚动条那 15px，宽度由这个变量补齐 */
   const syncGutter = useCallback(() => {
@@ -59,6 +66,13 @@ export default function PhotoLightbox() {
     setDisplaySrc(next.thumb);
     setIsOpen(true);
 
+    /* 上一次可能是拖到一半关掉的，进场前把拖拽留下的内联样式清干净 */
+    if (imgRef.current) {
+      imgRef.current.style.translate = '';
+      imgRef.current.style.opacity = '';
+      imgRef.current.style.transition = '';
+    }
+
     const sequence = ++sequenceRef.current;
     pendingFullRef.current = next.full;
 
@@ -77,6 +91,46 @@ export default function PhotoLightbox() {
     pendingFullRef.current = '';
     setIsOpen(false);
   }, []);
+
+  /* ---- 手势关闭：向下拖动超过 90px 就关，否则弹回 ---- */
+  function onPointerDown(event: ReactPointerEvent<HTMLImageElement>): void {
+    if (!isOpen) return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    dragRef.current = { startY: event.clientY, dy: 0 };
+    const img = event.currentTarget;
+    img.style.transition = 'none';
+    try {
+      img.setPointerCapture(event.pointerId);
+    } catch {
+      /* 合成事件没有真实 pointerId 时忽略 */
+    }
+  }
+
+  function onPointerMove(event: ReactPointerEvent<HTMLImageElement>): void {
+    const drag = dragRef.current;
+    if (!drag) return;
+
+    drag.dy = Math.max(0, event.clientY - drag.startY);
+    const img = event.currentTarget;
+    img.style.translate = `0 ${drag.dy}px`;
+    img.style.opacity = String(Math.min(1, Math.max(0.3, 1 - drag.dy / 320)));
+  }
+
+  function endDrag(event: ReactPointerEvent<HTMLImageElement>, commit: boolean): void {
+    const drag = dragRef.current;
+    if (!drag) return;
+    dragRef.current = null;
+
+    /* 清空内联样式，交回 CSS 的 .24s 过渡弹回原位 */
+    const img = event.currentTarget;
+    img.style.transition = '';
+    img.style.translate = '';
+    img.style.opacity = '';
+
+    if (commit && drag.dy > DRAG_CLOSE_PX) close();
+  }
 
   /* 打开期间：锁滚动、背景 inert、阴影槽位、焦点与键盘 */
   useEffect(() => {
@@ -224,10 +278,16 @@ export default function PhotoLightbox() {
       </button>
       <figure className="lightbox-figure">
         <img
+          ref={imgRef}
           className="lightbox-img"
           id="lightboxImg"
           src={displaySrc || undefined}
           alt={photo ? altText(photo, lang) : ''}
+          draggable={false}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={(event) => endDrag(event, true)}
+          onPointerCancel={(event) => endDrag(event, false)}
         />
         <figcaption className="lightbox-caption" id="lightboxCaption">
           {captionText(photo, lang)}

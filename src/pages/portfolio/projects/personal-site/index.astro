@@ -1,0 +1,120 @@
+---
+import PortfolioLayout from '../../../../layouts/PortfolioLayout.astro';
+---
+
+<PortfolioLayout>
+<Fragment slot="head">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23F2F5F4%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%224%22%20width%3D%228%22%20height%3D%2224%22%20fill%3D%22%23C55345%22%2F%3E%3C%2Fsvg%3E">
+<title>个人主页案例 · 黎同学</title>
+<meta name="description" content="个人主页的设计与实现：内容结构、三套主题、中英文、响应式布局和无外部依赖的静态网页。">
+<meta name="theme-color" content="#F2F5F4">
+<link rel="canonical" href="https://likr715.github.io/portfolio/projects/personal-site/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="个人主页：把介绍做得轻一点">
+<meta property="og:description" content="一个页面，讲清楚我是谁。">
+<meta property="og:url" content="https://likr715.github.io/portfolio/projects/personal-site/">
+<meta property="og:image" content="https://likr715.github.io/portfolio/assets/images/portfolio-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</Fragment>
+
+<a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="../../index.html" aria-label="返回黎同学的作品集首页"><strong>黎同学</strong><span>作品集</span></a>
+      <nav class="site-nav" aria-label="项目导航">
+        <a href="../../index.html">作品</a>
+        <a href="../../index.html#contact">联系</a>
+        <a href="../../../index.html">返回主页</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="detail-main" id="main">
+    <div class="wrap">
+      <header class="detail-hero">
+        <a class="back-link" href="../../index.html">返回作品集</a>
+        <h1>个人主页：把介绍做得轻一点</h1>
+        <p class="detail-intro">一个页面，讲清楚我是谁。也把主题、语言和照片预览做得尽量顺手。</p>
+      </header>
+
+      <dl class="detail-meta">
+        <div><dt>项目类型</dt><dd>个人介绍主页</dd></div>
+        <div><dt>实现方式</dt><dd>HTML、CSS、JavaScript</dd></div>
+        <div><dt>发布方式</dt><dd>GitHub Pages</dd></div>
+      </dl>
+
+      <figure class="detail-cover">
+        <img src="/portfolio/assets/images/personal-site-desktop.webp" width="1440" height="1000" alt="个人主页简白主题桌面端首屏" loading="eager" decoding="async" fetchpriority="high">
+        <figcaption>简白主题桌面端首屏。页面使用系统字体，不加载网络字体。</figcaption>
+      </figure>
+
+      <section class="detail-section" aria-labelledby="goal-title">
+        <h2 id="goal-title">设计目标</h2>
+        <div class="detail-content">
+          <p>内容能顺着读完，不让动效抢走注意力。文案用短句和清单，不写能力百分比，也不把普通经历包装成大项目。</p>
+          <p>正文最大宽度约 900px。固定导航连接各段，手机上改成折叠菜单；真实照片替代装饰性素材。</p>
+        </div>
+      </section>
+
+      <section class="detail-section" aria-labelledby="structure-title">
+        <h2 id="structure-title">一个页面，七段内容</h2>
+        <div class="detail-content">
+          <ul class="fact-list">
+            <li>首屏：一句介绍和两个入口，分别了解自己与查看作品。</li>
+            <li>关于、基本信息和教育：只保留能帮助访问者认识我的事实。</li>
+            <li>兴趣与日常：科技、AI、摄影，也包括游戏和运动。</li>
+            <li>摄影画廊与联系：使用真实照片、校邮箱和 GitHub。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="detail-section" aria-labelledby="theme-title">
+        <h2 id="theme-title">主题与语言</h2>
+        <div class="detail-content">
+          <p>暖纸、简白、暗色三套主题共用同一套内容结构。中英文切换后，主题和语言选择会保存在本地，下次打开继续使用。</p>
+          <p>切换语言时有一次短幕布过渡；系统要求减少动态时，直接更新内容，不播放动画。</p>
+        </div>
+      </section>
+
+      <section class="detail-section" aria-labelledby="responsive-title">
+        <h2 id="responsive-title">响应式与交互</h2>
+        <div class="detail-content">
+          <p>窄屏下，信息区改为单列，照片墙改为两列，导航收进菜单。作品集入口增多后，中宽度设备也会提前使用折叠菜单，避免挤压。</p>
+          <div class="screenshot-pair">
+            <figure>
+              <img src="/portfolio/assets/images/personal-site-desktop.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="桌面端个人主页，内容居中，导航完整展开">
+              <figcaption>桌面端：导航完整展开。</figcaption>
+            </figure>
+            <figure>
+              <img src="/portfolio/assets/images/personal-site-mobile.webp" width="390" height="844" loading="lazy" decoding="async" alt="手机端个人主页，两个首屏按钮纵向排列，导航折叠">
+              <figcaption>手机端：按钮纵向排列，导航折叠。</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail-section" aria-labelledby="quality-title">
+        <h2 id="quality-title">细节与边界</h2>
+        <div class="detail-content">
+          <p>主题和语言控件使用原生按钮，页面保留可见焦点。摄影 Lightbox 支持 Esc 关闭、焦点约束与焦点返回；邮箱只在运行时拼接，源码不直接展示完整地址。</p>
+          <p>没有框架、构建流程或第三方脚本。没有把“完全无障碍”当作宣传标签，具体表现仍以实际设备和测试结果为准。</p>
+          <div class="detail-actions">
+            <a class="button" href="https://likr715.github.io/" target="_blank" rel="noopener">访问个人主页<span class="sr-only">（新标签页打开）</span></a>
+            <a class="button button-secondary" href="https://github.com/Likr715" target="_blank" rel="noopener">GitHub<svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg><span class="sr-only">（新标签页打开）</span></a>
+          </div>
+        </div>
+      </section>
+
+      <a class="next-project" href="../photography/index.html">
+        <span>下一件作品</span>
+        <strong>三张，沿途的光</strong>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>© 2026 黎同学</p>
+    <a href="../../index.html">返回作品集</a>
+  </footer>
+</PortfolioLayout>

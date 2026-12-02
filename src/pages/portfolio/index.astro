@@ -1,0 +1,126 @@
+---
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+---
+
+<PortfolioLayout>
+<Fragment slot="head">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23F2F5F4%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%224%22%20width%3D%228%22%20height%3D%2224%22%20fill%3D%22%23C55345%22%2F%3E%3C%2Fsvg%3E">
+<title>作品集 · 黎同学</title>
+<meta name="description" content="黎同学的作品集：一个个人主页，三张实拍照片。记录做过的页面和想留下的画面。">
+<meta name="theme-color" content="#F2F5F4">
+<link rel="canonical" href="https://likr715.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="作品集 · 黎同学">
+<meta property="og:description" content="做点页面，也留住一些光。">
+<meta property="og:url" content="https://likr715.github.io/portfolio/">
+<meta property="og:image" content="https://likr715.github.io/portfolio/assets/images/portfolio-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</Fragment>
+
+<a class="skip-link" href="#main">跳到正文</a>
+
+  <main id="main">
+    <div class="hero-stage">
+      <!-- 背景动画：5s 无缝循环，纯代码生成（tools/hero-bg/render-hero-bg.mjs）
+           首帧即封面图；不支持视频或开启「减少动态」时退化为纯纸底 -->
+      <div class="hero-light" aria-hidden="true">
+        <video data-hero-bg autoplay muted loop playsinline preload="none"
+               poster="/portfolio/assets/video/hero-light-poster.jpg" tabindex="-1" disablepictureinpicture>
+          <source src="/portfolio/assets/video/hero-light.webm" type="video/webm">
+          <source src="/portfolio/assets/video/hero-light.mp4" type="video/mp4">
+        </video>
+      </div>
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title"><span class="type-line"><span class="type-text">你好，</span></span><span class="type-line"><span class="type-text">我是黎同学。</span></span></h1>
+        </div>
+        <nav class="site-nav hero-nav" aria-label="作品集导航">
+          <span class="hero-nav-group">
+            <a href="#work">作品 <span aria-hidden="true">↓</span></a>
+            <a href="#contact">联系</a>
+          </span>
+          <a href="../index.html">返回主页</a>
+        </nav>
+      </section>
+    </div>
+
+    <section class="work-section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="work-title">做过，也还在改</h2>
+          <p>两件真实的小作品。一个关于怎么介绍自己，一个关于路上看到的画面。</p>
+        </div>
+        <div class="project-list">
+          <article class="project-row">
+            <div class="project-copy">
+              <h3>个人主页：把介绍做得轻一点</h3>
+              <p>一个页面，讲清楚我是谁。也把主题、语言和照片预览做得尽量顺手。</p>
+              <ul class="project-tags" aria-label="项目特点">
+                <li>静态网页</li>
+                <li>响应式</li>
+                <li>无外部依赖</li>
+              </ul>
+              <a class="text-link" href="projects/personal-site/index.html">查看这个案例</a>
+            </div>
+            <a class="project-visual" href="projects/personal-site/index.html" aria-label="查看个人主页项目详情">
+              <span class="visual-frame">
+                <img class="site-cover" src="/portfolio/assets/images/personal-site-desktop.webp"
+                     width="1440" height="1000" loading="lazy" decoding="async"
+                     alt="个人主页简白主题首屏，包含头像、介绍和两个操作按钮">
+              </span>
+            </a>
+          </article>
+
+          <article class="project-row">
+            <div class="project-copy">
+              <h3>三张，沿途的光</h3>
+              <p>落日、晚霞，和一条水道。三张想保留的竖幅画面。</p>
+              <ul class="project-tags" aria-label="选集内容">
+                <li>香港海边</li>
+                <li>海上晚霞</li>
+                <li>江南水道</li>
+              </ul>
+              <a class="text-link" href="projects/photography/index.html">打开摄影选集</a>
+            </div>
+            <a class="project-visual photo-triptych" href="projects/photography/index.html" aria-label="打开三张摄影选集">
+              <span class="visual-frame"><img src="/portfolio/assets/images/hk-sunset-480.webp"
+                   srcset="/portfolio/assets/images/hk-sunset-480.webp 480w, /portfolio/assets/images/hk-sunset-960.webp 960w"
+                   sizes="(max-width: 800px) 31vw, 250px" width="480" height="640"
+                   alt="香港海边的落日与道路" loading="lazy" decoding="async"></span>
+              <span class="visual-frame"><img src="/portfolio/assets/images/sea-sunset-480.webp"
+                   srcset="/portfolio/assets/images/sea-sunset-480.webp 480w, /portfolio/assets/images/sea-sunset-960.webp 960w"
+                   sizes="(max-width: 800px) 31vw, 250px" width="480" height="640"
+                   alt="海面、沿岸建筑与粉红晚霞" loading="lazy" decoding="async"></span>
+              <span class="visual-frame"><img src="/portfolio/assets/images/jiangnan-canal-480.webp"
+                   srcset="/portfolio/assets/images/jiangnan-canal-480.webp 480w, /portfolio/assets/images/jiangnan-canal-960.webp 960w"
+                   sizes="(max-width: 800px) 31vw, 250px" width="480" height="640"
+                   alt="绿树和白墙建筑之间的江南水道" loading="lazy" decoding="async"></span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="note-section wrap" aria-labelledby="note-title">
+      <h2 id="note-title">关于这份作品集</h2>
+      <p>这里放能直接打开、能看到细节的东西。设计怎么取舍，照片拍到了什么，都尽量说清楚。</p>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title">想聊页面或照片，<br>欢迎写封邮件。</h2>
+        <div class="contact-actions">
+          <a class="button" href="#" data-mail-link hidden>写邮件</a>
+          <a class="button button-secondary" href="https://github.com/Likr715" target="_blank" rel="noopener">GitHub<svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg><span class="sr-only">（新标签页打开）</span></a>
+        </div>
+        <noscript><p class="noscript-note">邮件按钮需要 JavaScript；也可以通过 GitHub 联系。</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p>© 2026 黎同学</p>
+    <a href="#top">回到顶部</a>
+  </footer>
+</PortfolioLayout>

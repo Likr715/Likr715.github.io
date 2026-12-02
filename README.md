@@ -4,14 +4,35 @@
 
 使用 GitHub Pages 托管，访问地址：**<https://likr715.github.io>**
 
+站点用 **Astro + React 岛 + TypeScript** 构建：页面在构建期输出静态 HTML，只有需要交互的部件（主题/语言切换、图片灯箱）才挂 React 岛。
+
+## 目录
+
+- `src/pages/` — 路由。`index.astro`（主站）、`portfolio/`（作品集三页）、`404.astro`、`coming-soon.astro`
+- `src/layouts/` — `SiteLayout`（主站 head 与全局脚本）、`PortfolioLayout`（作品集共享样式与脚本）
+- `src/components/` — React 岛：`ThemeToggle`、`LangToggle`、`PhotoLightbox`、`PhotoDialog`
+- `src/scripts/` — 非 React 的部分：语言渲染、滚动渐入、导航、爱心、打字机
+- `src/data/i18n.ts` — 中英文案字典（75 条）
+- `src/styles/` — `site.css`（主站三主题）、`portfolio.css`
+- `public/` — 原样发布的静态资源：`photos/`（原图 + 480/960 WebP）、`portfolio/assets/`（图片与 Hero 视频）、`.nojekyll`
+- `tools/hero-bg/` — 作品集首屏动画的生成脚本（需要 ffmpeg）
+
+## 命令
+
+```bash
+npm install
+npm run dev      # 本地开发
+npm run build    # 输出到 dist/
+npm run preview  # 预览构建产物
+npm run check    # 类型与模板检查
+```
+
 ## 说明
 
-- `index.html` — 主页源文件（单文件，无外部依赖）
-- `portfolio/` — 独立作品集子站，尚未完工；主页的「作品集」「看看作品」两个入口暂时指向 `coming-soon.html`。上线时把 `index.html` 里这两处 `href` 改回 `portfolio/index.html`，再删掉占位页
-- `coming-soon.html` — 作品集的临时占位页（继承主站主题与语言，`noindex`）
-- `photos/` — 摄影原图与主站用的 480/960 派生 WebP（`-480.webp` / `-960.webp`），原图始终保留；作品集的展示图另存于 `portfolio/assets/images/`
-- `.nojekyll` — 关闭 Jekyll 处理，确保静态文件原样发布
+- 主站有三套主题（简白 / 暖纸 / 暗色）与中英切换，选择存在 localStorage；首屏由 head 里的内联脚本恢复，避免闪烁
+- 没有 JS 时页面依然可读：`.reveal` 的初始隐藏挂在 `html.js` 上，照片链接直接指向原图
+- 作品集入口目前指向 `coming-soon` 占位页；上线时把 `src/pages/index.astro` 里两处 `href="/coming-soon/"` 改成 `/portfolio/`，再删掉 `coming-soon.astro`
 
-## 更新方式
+## 部署
 
-修改本地文件后提交并推送到 `main` 分支，Pages 会自动重新构建。主页与作品集均在推送后同时发布。
+尚未接入。构建产物在 `dist/`，需要时可在 GitHub Actions 里跑 `npm run build` 后发布，或手动提交产物。

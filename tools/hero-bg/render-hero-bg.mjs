@@ -30,7 +30,7 @@ const SECONDS = 5;
 const FRAMES = FPS * SECONDS;
 const TAU = Math.PI * 2;
 
-const OUT_DIR = resolve(ROOT, 'portfolio/assets/video');
+const OUT_DIR = resolve(ROOT, 'public/portfolio/assets/video');
 const MP4 = resolve(OUT_DIR, 'hero-light.mp4');
 const WEBM = resolve(OUT_DIR, 'hero-light.webm');
 const POSTER = resolve(OUT_DIR, 'hero-light-poster.jpg');

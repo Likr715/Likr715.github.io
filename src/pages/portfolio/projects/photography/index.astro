@@ -1,25 +1,25 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23F2F5F4%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%224%22%20width%3D%228%22%20height%3D%2224%22%20fill%3D%22%23C55345%22%2F%3E%3C%2Fsvg%3E">
-  <title>三张，沿途的光 · 黎同学</title>
-  <meta name="description" content="黎同学的摄影选集：香港海边落日、海上晚霞与江南水道，三张想保留的竖幅画面。">
-  <meta name="theme-color" content="#F2F5F4">
-  <link rel="canonical" href="https://likr715.github.io/portfolio/projects/photography/">
-  <meta property="og:type" content="article">
-  <meta property="og:locale" content="zh_CN">
-  <meta property="og:title" content="三张，沿途的光">
-  <meta property="og:description" content="落日、晚霞，和一条水道。">
-  <meta property="og:url" content="https://likr715.github.io/portfolio/projects/photography/">
-  <meta property="og:image" content="https://likr715.github.io/portfolio/assets/images/portfolio-og.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="../../assets/css/portfolio.css">
-  <script src="../../assets/js/portfolio.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">跳到正文</a>
+---
+import PortfolioLayout from '../../../../layouts/PortfolioLayout.astro';
+import PhotoDialog from '../../../../components/PhotoDialog.tsx';
+---
+
+<PortfolioLayout>
+<Fragment slot="head">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23F2F5F4%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%224%22%20width%3D%228%22%20height%3D%2224%22%20fill%3D%22%23C55345%22%2F%3E%3C%2Fsvg%3E">
+<title>三张，沿途的光 · 黎同学</title>
+<meta name="description" content="黎同学的摄影选集：香港海边落日、海上晚霞与江南水道，三张想保留的竖幅画面。">
+<meta name="theme-color" content="#F2F5F4">
+<link rel="canonical" href="https://likr715.github.io/portfolio/projects/photography/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="三张，沿途的光">
+<meta property="og:description" content="落日、晚霞，和一条水道。">
+<meta property="og:url" content="https://likr715.github.io/portfolio/projects/photography/">
+<meta property="og:image" content="https://likr715.github.io/portfolio/assets/images/portfolio-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</Fragment>
+
+<a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header">
     <div class="header-inner wrap">
       <a class="brand" href="../../index.html" aria-label="返回黎同学的作品集首页"><strong>黎同学</strong><span>作品集</span></a>
@@ -42,8 +42,8 @@
       <div class="photo-gallery">
         <figure class="photo-item">
           <a class="photo-image-link" href="/photos/01-20260723-hk-sunset.jpg" data-lightbox data-caption="香港海边落日" aria-label="放大查看：香港海边落日">
-            <img src="../../assets/images/hk-sunset-960.webp"
-                 srcset="../../assets/images/hk-sunset-480.webp 480w, ../../assets/images/hk-sunset-960.webp 960w"
+            <img src="/portfolio/assets/images/hk-sunset-960.webp"
+                 srcset="/portfolio/assets/images/hk-sunset-480.webp 480w, /portfolio/assets/images/hk-sunset-960.webp 960w"
                  sizes="(max-width: 800px) 84vw, 377px"
                  width="960" height="1280"
                  alt="香港海边，落日靠近山脊，前景是道路、护栏和停车标志"
@@ -60,8 +60,8 @@
 
         <figure class="photo-item">
           <a class="photo-image-link" href="/photos/02-20260709-sea-sunset.jpg" data-lightbox data-caption="海上晚霞" aria-label="放大查看：海上晚霞">
-            <img src="../../assets/images/sea-sunset-960.webp"
-                 srcset="../../assets/images/sea-sunset-480.webp 480w, ../../assets/images/sea-sunset-960.webp 960w"
+            <img src="/portfolio/assets/images/sea-sunset-960.webp"
+                 srcset="/portfolio/assets/images/sea-sunset-480.webp 480w, /portfolio/assets/images/sea-sunset-960.webp 960w"
                  sizes="(max-width: 800px) 84vw, 377px"
                  width="960" height="1280"
                  alt="蓝灰色云层间露出粉红晚霞，远处是沿岸建筑和海面"
@@ -78,8 +78,8 @@
 
         <figure class="photo-item">
           <a class="photo-image-link" href="/photos/03-20260621-jiangnan-canal.jpg" data-lightbox data-caption="江南水道" aria-label="放大查看：江南水道">
-            <img src="../../assets/images/jiangnan-canal-960.webp"
-                 srcset="../../assets/images/jiangnan-canal-480.webp 480w, ../../assets/images/jiangnan-canal-960.webp 960w"
+            <img src="/portfolio/assets/images/jiangnan-canal-960.webp"
+                 srcset="/portfolio/assets/images/jiangnan-canal-480.webp 480w, /portfolio/assets/images/jiangnan-canal-960.webp 960w"
                  sizes="(max-width: 800px) 84vw, 377px"
                  width="960" height="1280"
                  alt="绿树与白墙建筑夹着一条水道，左下角有一艘木船"
@@ -113,13 +113,5 @@
     <a href="../../index.html">返回作品集</a>
   </footer>
 
-  <dialog class="photo-dialog" id="photo-dialog" aria-labelledby="photo-dialog-title">
-    <div class="dialog-inner">
-      <h2 class="sr-only" id="photo-dialog-title">图片预览</h2>
-      <button class="dialog-close" type="button" data-dialog-close>关闭</button>
-      <img id="dialog-image" alt="">
-      <p class="dialog-caption" id="dialog-caption"></p>
-    </div>
-  </dialog>
-</body>
-</html>
+<PhotoDialog client:load />
+</PortfolioLayout>

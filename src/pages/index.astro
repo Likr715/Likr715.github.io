@@ -1,0 +1,232 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import LangToggle from '../components/LangToggle';
+import ThemeToggle from '../components/ThemeToggle';
+import PhotoLightbox from '../components/PhotoLightbox';
+---
+
+<SiteLayout>
+<!-- ================= 导航 ================= -->
+<nav id="nav" aria-label="页面导航">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#top" data-i18n="nav.logo">黎同学</a>
+    <ul class="nav-links" id="navMenu">
+      <li><a href="#about" data-i18n="nav.about">关于</a></li>
+      <li><a href="#info" data-i18n="nav.info">信息</a></li>
+      <li><a href="#edu" data-i18n="nav.edu">教育</a></li>
+      <li><a href="#skills" data-i18n="nav.daily">日常</a></li>
+      <li><a href="#photos" data-i18n="nav.photos">照片</a></li>
+      <li><a href="/coming-soon/" target="_blank" rel="noopener"><span data-i18n="nav.portfolio">作品集</span><svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg><span class="sr-only" data-i18n="external.new_tab">（新标签页打开）</span></a></li>
+      <li><a href="#contact" data-i18n="nav.contact">联系</a></li>
+    </ul>
+    <div class="nav-actions">
+      <LangToggle client:load />
+      <ThemeToggle client:load />
+      <button class="hamburger" id="hamburger" aria-label="打开菜单" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="page">
+
+<!-- ================= Hero ================= -->
+<header class="hero" id="top">
+  <div class="avatar" aria-hidden="true" data-i18n="hero.avatar">黎</div>
+  <p class="hero-greeting" id="greeting">你好 👋</p>
+  <h1 data-i18n-html="hero.title">学一点，做一点，<br>离想做的事近一点。</h1>
+  <p class="typing-line" aria-label="个人标语"><span id="typing"></span><span class="cursor" aria-hidden="true">|</span></p>
+  <div class="hero-actions">
+    <a class="hero-cta" href="#about" data-i18n="hero.cta">认识一下我</a>
+    <a class="hero-cta hero-cta-secondary" href="/coming-soon/" target="_blank" rel="noopener"><span data-i18n="hero.portfolio_cta">看看作品</span><svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg><span class="sr-only" data-i18n="external.new_tab">（新标签页打开）</span></a>
+  </div>
+  <span class="hero-scroll-hint" aria-hidden="true">⌄</span>
+</header>
+
+<!-- ================= 关于我 ================= -->
+<section class="section-alt" id="about">
+  <div class="section-inner reveal">
+    <h2 data-i18n="about.title">关于我</h2>
+    <p class="about-text" data-i18n="about.p1">
+      黎同学，汕头大学 2026 级生物医学工程，大一。
+    </p>
+    <p class="about-text" data-i18n="about.p2">
+      对这个专业有兴趣，更喜欢能动手的那部分。
+    </p>
+    <p class="about-text" data-i18n="about.p3">
+      性格偏 i，人多的场合话不多，熟了之后另说。
+    </p>
+  </div>
+  <span class="section-scroll-hint" aria-hidden="true">⌄</span>
+</section>
+
+<!-- ================= 基本信息 ================= -->
+<section id="info">
+  <div class="section-inner reveal">
+    <h2 data-i18n="info.title">基本信息</h2>
+    <p class="section-lead" data-i18n="info.lead">一些关于我的基本事实。</p>
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="info-label" data-i18n="info.call">怎么称呼</span>
+        <span class="info-value" data-i18n="info.call_v">黎同学</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label" data-i18n="info.school">学校</span>
+        <span class="info-value" data-i18n="info.school_v">汕头大学</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label" data-i18n="info.major">专业</span>
+        <span class="info-value"><span data-i18n="info.major_v">生物医学工程</span><span class="sub" data-i18n="info.major_sub">2026 级 · 本科在读</span></span>
+      </div>
+      <div class="info-item">
+        <span class="info-label" data-i18n="info.year">年级</span>
+        <span class="info-value" data-i18n="info.year_v">大一</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label" data-i18n="info.home">家乡</span>
+        <span class="info-value" data-i18n="info.home_v">中国 · 惠州市</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label" data-i18n="info.hobby">爱好</span>
+        <span class="info-value" data-i18n="info.hobby_v">科技数码 · 摄影 · 篮球 · 足球 · 游戏 · 小说</span>
+      </div>
+      <div class="info-item wide">
+        <span class="info-label" data-i18n="info.motto">座右铭</span>
+        <span class="info-value">Stay hungry, stay foolish.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 教育经历 ================= -->
+<section class="section-alt" id="edu">
+  <div class="section-inner reveal">
+    <h2 data-i18n="edu.title">教育经历</h2>
+    <div class="timeline">
+      <div class="t-item">
+        <span class="t-dot"></span>
+        <p class="t-time" data-i18n="edu.t1_time">2026 年 — 至今</p>
+        <h3 data-i18n="edu.t1_title">汕头大学 · 生物医学工程 · 本科在读</h3>
+        <p class="t-desc" data-i18n="edu.t1_desc">大一在读，成长ing。</p>
+      </div>
+      <div class="t-item">
+        <span class="t-dot"></span>
+        <p class="t-time" data-i18n="edu.t2_time">2023 年 — 2026 年</p>
+        <h3 data-i18n="edu.t2_title">高中 · 理科</h3>
+        <p class="t-desc" data-i18n="edu.t2_desc">理科方向。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 技能与方向 ================= -->
+<section id="skills">
+  <div class="section-inner reveal">
+    <h2 data-i18n="skills.title">兴趣与日常</h2>
+    <p class="section-lead" data-i18n="skills.lead">一些零碎的标签，拼凑出一个大概的我。</p>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 1v2h2V1zm4 0v2h2V1zM9 21v2h2v-2zm4 0v2h2v-2zM1 9h2v2H1zm0 4h2v2H1zm20-4h2v2h-2zm0 4h2v2h-2zM5 5h14v14H5zM7 7v10h10V7zm2 2h6v6H9z"/></svg></div>
+        <h3 data-i18n="skills.c1_t">科技与 AI</h3>
+        <p data-i18n="skills.c1_p">喜欢科技数码，对 AI 感兴趣——平时玩各种大模型、关注点行业新闻。</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h12l3.5 9.5c.6 1.7-.6 3.5-2.4 3.5h-1.3c-.8 0-1.5-.5-1.8-1.2L15.4 16H8.6l-.6 1.8c-.3.7-1 1.2-1.8 1.2H4.9c-1.8 0-3-1.8-2.4-3.5L6 6zm1.5 3v1.5H6V12h1.5v1.5H9V12h1.5v-1.5H9V9H7.5zm8.75.75a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8zm2.2 2.2a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8z"/></svg></div>
+        <h3 data-i18n="skills.c2_t">游戏与运动</h3>
+        <p data-i18n="skills.c2_p">手游打王者荣耀和星穹铁道，也玩 Steam 上的端游；偶尔去打球，篮球足球都可以。对我来说都是放松。</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6a1 1 0 0 1 1 1v1h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2V4a1 1 0 0 1 1-1zm-1 4H6v11h12V7zm1-2v1h4V5zm3 4.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg></div>
+        <h3 data-i18n="skills.c3_t">拍照与影音</h3>
+        <p data-i18n="skills.c3_p">喜欢拍照，随手记录点东西；听歌偏爱 R&amp;B，也看小说，偶尔翻点学习类的书。</p>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag" data-i18n="skills.tag1">科技数码</span>
+      <span class="tag" data-i18n="skills.tag2">AI</span>
+      <span class="tag" data-i18n="skills.tag3">摄影</span>
+      <span class="tag" data-i18n="skills.tag4">篮球</span>
+      <span class="tag" data-i18n="skills.tag5">足球</span>
+      <span class="tag" data-i18n="skills.tag6">王者荣耀</span>
+      <span class="tag" data-i18n="skills.tag7">星穹铁道</span>
+      <span class="tag" data-i18n="skills.tag8">Steam 端游</span>
+      <span class="tag" data-i18n="skills.tag9">R&amp;B</span>
+      <span class="tag" data-i18n="skills.tag10">小说</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 摄影画廊 · 3 张实拍 ================= -->
+  <section class="section-alt" id="photos">
+  <div class="section-inner reveal">
+    <h2 data-i18n="photos.title">摄影画廊</h2>
+    <p class="section-lead" data-i18n="photos.lead">随手拍下的一些画面，点开可以看大图。</p>
+    <div class="photo-grid" id="photoGrid">
+      <figure class="photo-item">
+        <a class="photo-link" href="photos/01-20260723-hk-sunset.jpg">
+          <img src="photos/01-20260723-hk-sunset-960.webp"
+               srcset="photos/01-20260723-hk-sunset-480.webp 480w, photos/01-20260723-hk-sunset-960.webp 960w"
+               sizes="(max-width: 640px) 46vw, 300px" alt="HK落日"
+               data-i18n-photo-alt="photos.p1_alt" data-i18n-photo-title="photos.p1_title"
+               loading="lazy" decoding="async" width="960" height="1280">
+        </a>
+      </figure>
+      <figure class="photo-item">
+        <a class="photo-link" href="photos/02-20260709-sea-sunset.jpg">
+          <img src="photos/02-20260709-sea-sunset-960.webp"
+               srcset="photos/02-20260709-sea-sunset-480.webp 480w, photos/02-20260709-sea-sunset-960.webp 960w"
+               sizes="(max-width: 640px) 46vw, 300px" alt="海上晚霞"
+               data-i18n-photo-alt="photos.p2_alt" data-i18n-photo-title="photos.p2_title"
+               loading="lazy" decoding="async" width="960" height="1280">
+        </a>
+      </figure>
+      <figure class="photo-item">
+        <a class="photo-link" href="photos/03-20260621-jiangnan-canal.jpg">
+          <img src="photos/03-20260621-jiangnan-canal-960.webp"
+               srcset="photos/03-20260621-jiangnan-canal-480.webp 480w, photos/03-20260621-jiangnan-canal-960.webp 960w"
+               sizes="(max-width: 640px) 46vw, 300px" alt="江南水道"
+               data-i18n-photo-alt="photos.p3_alt" data-i18n-photo-title="photos.p3_title"
+               loading="lazy" decoding="async" width="960" height="1280">
+        </a>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 联系 ================= -->
+  <section class="contact-inner" id="contact">
+  <div class="section-inner reveal">
+    <h2 data-i18n="contact.title">保持联系</h2>
+    <p class="section-lead" data-i18n="contact.lead">
+      没什么特别要说的，欢迎随便聊聊。
+    </p>
+    <div class="contact-links">
+      <a class="contact-chip" href="#" id="mail-chip">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg><span data-i18n="contact.mail">邮箱</span>
+      </a>
+      <a class="contact-chip" href="https://github.com/Likr715" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> <span data-i18n="footer.text">黎同学 · 生物医学工程</span>
+</footer>
+
+</main>
+
+<div class="curtain" id="curtain" aria-hidden="true">
+  <div class="curtain-main"></div>
+  <div class="curtain-front"></div>
+  <div class="curtain-inner">
+    <div class="curtain-mark">黎同学</div>
+    <div class="curtain-sub" id="curtainSub">正在切换…</div>
+  </div>
+</div>
+
+<!-- ================= 图片放大 Lightbox ================= -->
+<PhotoLightbox client:load />
+</SiteLayout>

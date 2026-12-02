@@ -1,0 +1,1064 @@
+/* ============ 共享基础令牌 ============ */
+  :root {
+    --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+                 "PingFang SC", "Microsoft YaHei", sans-serif;
+    /* 无衬线标题栈（简白/暗色专用，暖纸在自身主题块内保留衬线；纯系统字体，零加载、零 FOUT） */
+    --font-display-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+                         "Segoe UI Variable Display", "Segoe UI", "PingFang SC",
+                         "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei",
+                         "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+    --font-mono-glyph: var(--font-display-sans);
+    --max-width: 900px;
+    --radius-pill: 980px;
+    /* 大面卡片专用圆角（照片墙 .photo-item + 兴趣区 .skill-card 共用）：
+       两者都必须三个主题一致，故定义在 :root，刻意与按主题变化的
+       --radius-card（暖纸/暗色 16px、简白 22px）解耦。
+       历史：两处曾复用 --radius-card，导致简白(22px) 与另两主题(16px) 不一致。
+       若将来要按主题微调，在对应主题块内覆盖本变量即可。
+       命名：不用 --radius-lg，因为本文件不存在 sm/md/lg 尺寸阶梯（对比 --radius-card / --radius-pill）。 */
+    --radius-surface: 22px;
+  }
+
+  /* ============ 主题一：暖纸（羊皮纸底 · 赤陶橙 · 衬线标题） ============ */
+  [data-theme="claude"] {
+    --bg: #faf9f5;
+    --bg-alt: #f5f4ed;
+    --card: #faf9f5;
+    --text: #141413;
+    --text-2: #5e5d59;
+    --text-3: #87867f;
+    --accent: #c96442;
+    --accent-2: #d97757;
+    --accent-contrast: #faf9f5;
+    --hairline: #eceade;
+    --hairline-strong: #e8e6dc;
+    --shadow-rest: 0 4px 24px rgba(0, 0, 0, .05);
+    --shadow-lift: 0 12px 32px rgba(0, 0, 0, .10);
+    --ring: rgba(201, 100, 66, .16);
+    --glow: rgba(201, 100, 66, .28);
+    --hero-glow: rgba(201, 100, 66, .07);
+    --nav-bg: rgba(250, 249, 245, .72);
+    --nav-panel: rgba(250, 249, 245, .94);
+    --selection: rgba(201, 100, 66, .18);
+    --dot-ring: rgba(201, 100, 66, .15);
+    /* 暖纸主题保留衬线：头像「黎」字单独覆盖回衬线栈（:root 已改为无衬线） */
+    --font-mono-glyph: Georgia, "Songti SC", "SimSun", serif;
+    --radius-card: 16px;
+    --font-display: Georgia, "Songti SC", "SimSun", serif;
+    --w-display: 500;
+    --track-display: 0;
+    --h1-size: clamp(2.2rem, 6vw, 3.6rem);
+    --h2-size: clamp(1.75rem, 3.6vw, 2.4rem);
+    --value-font: Georgia, "Songti SC", "SimSun", serif;
+  }
+
+  /* ============ 主题二：简白（纯白底 · 苹果蓝 · 重黑体标题） ============ */
+  [data-theme="apple"] {
+    --bg: #ffffff;
+    --bg-alt: #f5f5f7;
+    --card: #ffffff;
+    --text: #1d1d1f;
+    --text-2: #6e6e73;
+    --text-3: #86868b;
+    --accent: #0071e3;
+    --accent-2: #0077ed;
+    --accent-contrast: #ffffff;
+    --hairline: rgba(0, 0, 0, .08);
+    --hairline-strong: rgba(0, 0, 0, .10);
+    --shadow-rest: 0 2px 12px rgba(0, 0, 0, .04);
+    --shadow-lift: 0 12px 32px rgba(0, 0, 0, .10);
+    --ring: rgba(0, 113, 227, .18);
+    --glow: rgba(0, 113, 227, .25);
+    --hero-glow: rgba(0, 113, 227, .07);
+    --nav-bg: rgba(255, 255, 255, .72);
+    --nav-panel: rgba(255, 255, 255, .94);
+    --selection: rgba(0, 113, 227, .18);
+    --dot-ring: rgba(0, 113, 227, .15);
+    --radius-card: 22px;
+    --font-display: var(--font-display-sans);
+    --w-display: 500;
+    --track-display: 0;
+    --h1-size: clamp(2.2rem, 6vw, 3.6rem);
+    --h2-size: clamp(1.75rem, 3.6vw, 2.4rem);
+    --value-font: var(--font-display-sans);
+  }
+
+  /* ============ 主题三：暗色（深空底 · Trae 荧光绿 · 半透明卡片） ============ */
+  /* 配色取自 Trae 官网真实设计令牌，字体/圆角/布局与既有主题完全一致 */
+  [data-theme="dark"] {
+    --bg: #0a0b0d;
+    --bg-alt: #121314;
+    --card: #121314;
+    --text: #f5f9fe;
+    --text-2: #a6aab5;
+    --text-3: #787d87;
+    --accent: #32f08c;
+    --accent-2: #0fdc78;
+    --accent-contrast: #0a0b0d;
+    --hairline: rgba(255, 255, 255, .06);
+    --hairline-strong: rgba(255, 255, 255, .12);
+    --shadow-rest: 0 4px 24px rgba(0, 0, 0, .5);
+    --shadow-lift: 0 12px 32px rgba(0, 0, 0, .6);
+    --ring: rgba(50, 240, 140, .18);
+    --glow: rgba(50, 240, 140, .30);
+    --hero-glow: rgba(50, 240, 140, .07);
+    --nav-bg: rgba(10, 11, 13, .72);
+    --nav-panel: rgba(10, 11, 13, .94);
+    --selection: rgba(50, 240, 140, .22);
+    --dot-ring: rgba(50, 240, 140, .16);
+    --radius-card: 16px;
+    /* 以下 6 项与既有主题一致，因 :root 未定义故必须重复声明 */
+    --font-display: var(--font-display-sans);
+    --w-display: 500;
+    --track-display: 0;
+    --h1-size: clamp(2.2rem, 6vw, 3.6rem);
+    --h2-size: clamp(1.75rem, 3.6vw, 2.4rem);
+    --value-font: var(--font-display-sans);
+  }
+
+  /* 暗色专用微调：卡片改用半透明叠加层，呼应 Trae 的层次做法 */
+  [data-theme="dark"] .skill-card,
+  [data-theme="dark"] .contact-chip {
+    background: rgba(255, 255, 255, .04);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  /* 暗色下硬编码黑色阴影不可见，单独加深 */
+  [data-theme="dark"] .tt-thumb { box-shadow: 0 1px 4px rgba(0, 0, 0, .6); }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    /* 经典占位滚动条（Windows Chrome/Firefox）：宽度由环境决定，按 15px 预留。
+       用 padding 占掉滚动条那一格，使 html 内容盒子宽度恒等于「视口 − 滚动条」，
+       与滚动条是否存在无关 —— Lightbox 锁滚动时不再重排，页面不会横向跳动。 */
+    padding-left: 15px;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color .35s ease, color .35s ease;
+    /* html 的 padding-left 会挤窄 body；把自身宽度钉住（抵消 box-sizing: border-box），
+       确保锁滚动前后主文档宽度完全不变，页内居中内容不会横向跳动。 */
+    width: calc(100% + 15px);
+  }
+  /* 本块必须放在上面 html / body 规则【之后】：同为元素选择器、同优先级，靠后者胜出。
+     （第一版把它放在 body 规则之前，结果 body 的 width 被覆盖，横向滚动条依旧。）
+     滚动条宽度补偿只该在「不支持 scrollbar-gutter」的老环境里做。原先用
+     @supports (scrollbar-width: thin) 判断，但该特性现代 Chromium 也支持（不只是 macOS
+     覆盖式滚动条），于是 padding-left 被清零、body 的 +15px 还在 → body 比视口宽 15px
+     → Windows 桌面端多出一条横向滚动条（实测 docScrollW 1600 vs clientW 1585）。
+     改用 scrollbar-gutter 判断：支持它就说明槽位由 scrollbar-gutter 负责，无需补偿。 */
+  @supports (scrollbar-gutter: stable) {
+    html { padding-left: 0; }
+    body { width: 100%; }
+  }
+  /* 语言切换过渡：双层幕布从底部升起（浅色层追着主层跑），盖满后换文案，再先后向上穿出 */
+  .curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 300; /* 盖住固定顶栏（z-index 100） */
+    overflow: hidden; /* 幕布层在屏外的部分由容器裁剪 */
+    pointer-events: none;
+  }
+  .curtain-main,
+  .curtain-front {
+    position: absolute;
+    inset: 0;
+    border-radius: 0 0 50% 50% / 0 0 64px 64px; /* 底缘微弧：离场时弧形拖尾扫出 */
+    transform: translateY(101%);
+    will-change: transform;
+  }
+  .curtain-main {
+    z-index: 2;
+    background: var(--bg);
+  }
+  .curtain-main::before { /* 上升前缘的主题色细线 */
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--accent);
+  }
+  .curtain-front {
+    z-index: 3;
+    background: var(--bg);
+    background: color-mix(in srgb, var(--accent) 13%, var(--bg)); /* 浅强调色追赶层；不支持 color-mix 时回退为同色 */
+  }
+  .curtain-inner {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    opacity: 0; /* 基态隐藏：显隐完全由 curtainText 动画帧驱动，动画结束回落到此态 */
+  }
+  .curtain-mark {
+    font-family: var(--font-display);
+    font-size: 40px;
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-indent: .14em; /* 抵消末字字距，保持视觉居中 */
+    color: var(--accent);
+  }
+  .curtain-sub {
+    margin-top: 12px;
+    font-size: 12px;
+    letter-spacing: .08em;
+    color: var(--text);
+    opacity: .5;
+  }
+  .curtain-run .curtain-main  { animation: curtainPass 1s cubic-bezier(.22, 1, .36, 1) forwards; }
+  .curtain-run .curtain-front { animation: curtainPass 1s cubic-bezier(.22, 1, .36, 1) .09s forwards; }
+  .curtain-run .curtain-inner { animation: curtainText 1s ease both; }
+  @keyframes curtainPass {
+    0%   { transform: translateY(101%); }
+    50%  { transform: translateY(0); animation-timing-function: cubic-bezier(.55, 0, .72, .35); }
+    100% { transform: translateY(-101%); }
+  }
+  @keyframes curtainText {
+    0%   { opacity: 0; transform: translateY(28px); }
+    40%  { opacity: 1; transform: translateY(0); }
+    82%  { opacity: 1; transform: translateY(0); animation-timing-function: ease-in; }
+    100% { opacity: 0; transform: translateY(-26px); }
+  }
+
+  ::selection { background: var(--selection); }
+
+  /* ============ 顶部导航（毛玻璃，固定） ============ */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--nav-bg);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s ease, background-color .35s ease;
+  }
+  nav.scrolled { border-bottom-color: var(--hairline); }
+
+  .nav-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 22px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: var(--w-display);
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .nav-links { display: flex; gap: 26px; list-style: none; }
+
+  .nav-links a {
+    font-size: 13px;
+    color: var(--text-2);
+    text-decoration: none;
+    transition: color .2s ease;
+  }
+
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+  /* ===== 主题切换（暖纸 / 简白）· 弹簧滑块 ===== */
+  .theme-toggle {
+    --tt-w: 54px;
+    position: relative;
+    display: flex;
+    padding: 3px;
+    background: var(--bg-alt);
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-pill);
+    overflow: hidden; /* 回弹过冲被裁在轨道内，不再越出边框 */
+  }
+  .tt-thumb {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: var(--tt-w);
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
+    transform: translateX(0);
+    transition: transform .55s cubic-bezier(.34, 1.56, .64, 1),
+                background-color .35s ease;
+    will-change: transform;
+  }
+  /* 档位顺序：简白(apple) → 暖纸(claude) → 暗色(dark) */
+  [data-theme="claude"] .theme-toggle .tt-thumb { transform: translateX(var(--tt-w)); }
+  [data-theme="dark"]   .theme-toggle .tt-thumb { transform: translateX(calc(var(--tt-w) * 2)); }
+  /* 按下轻微压扁，松开后借弹簧曲线回稳 */
+  .theme-toggle:active .tt-thumb { transform: translateX(0) scale(.96); }
+  [data-theme="claude"] .theme-toggle:active .tt-thumb { transform: translateX(var(--tt-w)) scale(.96); }
+  [data-theme="dark"]   .theme-toggle:active .tt-thumb { transform: translateX(calc(var(--tt-w) * 2)) scale(.96); }
+  .tt-opt {
+    position: relative;
+    z-index: 1;
+    width: var(--tt-w);
+    text-align: center;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-2);
+    padding: 4px 0;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: color .3s ease;
+  }
+  .tt-opt.active { color: var(--accent-contrast); }
+  /* 焦点环画在按钮内侧，避免被轨道裁剪 */
+  .theme-toggle .tt-opt:focus-visible { outline-offset: -3px; }
+
+  /* ===== 语言切换（单按钮，显示可切换到的目标语言） ===== */
+  .lang-btn {
+    height: 34px;
+    min-width: 44px;
+    padding: 0 13px;
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--radius-pill);
+    background: var(--bg-alt);
+    color: var(--text-2);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    transition: color .3s ease, border-color .3s ease, background-color .35s ease;
+  }
+  @media (hover: hover) {
+    .lang-btn:hover { color: var(--accent); border-color: var(--accent); }
+  }
+
+  /* ===== 移动端汉堡菜单 ===== */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px; height: 44px;
+    padding: 0 10px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+  .hamburger span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: var(--text);
+    border-radius: 1px;
+    transition: transform .3s ease, opacity .3s ease;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ============ Hero ============ */
+  .hero {
+    position: relative;
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 150px 22px 90px;
+    background:
+      radial-gradient(ellipse 62% 46% at 50% 0%, var(--hero-glow), transparent 70%),
+      var(--bg);
+    transition: background-color .35s ease;
+  }
+
+  .avatar {
+    width: 112px; height: 112px;
+    border-radius: 50%;
+    margin: 0 auto 26px;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-family: var(--font-mono-glyph);
+    font-size: 44px;
+    font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-rest);
+    transition: transform .3s cubic-bezier(.22, 1, .36, 1), box-shadow .3s ease;
+  }
+
+  .hero-greeting {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: var(--w-display);
+    letter-spacing: var(--track-display);
+    font-size: var(--h1-size);
+    line-height: 1.14;
+    max-width: 16em;
+  }
+
+  .typing-line {
+    margin-top: 22px;
+    font-size: clamp(17px, 2.4vw, 22px);
+    color: var(--text-2);
+    min-height: 1.7em;
+  }
+  .typing-line .cursor {
+    color: var(--accent);
+    margin-left: 2px;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .hero-actions {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 12px 30px;
+    border-radius: var(--radius-pill);
+    transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .hero-cta-secondary {
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--hairline-strong);
+    box-shadow: var(--shadow-rest);
+  }
+  .hero-cta:active { transform: scale(.98); }
+
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-3);
+    font-size: 22px;
+    animation: hintFloat 2.2s ease-in-out infinite;
+  }
+  @keyframes hintFloat {
+    0%, 100% { transform: translate(-50%, 0); opacity: .5; }
+    50%      { transform: translate(-50%, 8px); opacity: 1; }
+  }
+
+  /* Hero 入场编排：文字淡入上移，可悬停元素只做透明度（不锁 transform） */
+  .hero .avatar        { animation: heroFade .9s ease both; }
+  .hero-greeting       { animation: heroIn  .8s .10s cubic-bezier(.25,.8,.3,1) both; }
+  .hero h1             { animation: heroIn  .8s .20s cubic-bezier(.25,.8,.3,1) both; }
+  .typing-line         { animation: heroIn  .8s .38s cubic-bezier(.25,.8,.3,1) both; }
+  .hero-actions        { animation: heroFade .9s .55s ease both; }
+  .hero-scroll-hint    { animation: heroFade .8s .50s ease both, hintFloat 2.2s 1.4s ease-in-out infinite; }
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes heroFade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ============ 通用 Section ============ */
+  section {
+    padding: 104px 22px;
+    /* 跳转落点预留：66px = 导航 55px + 11px 间距。移动端保持此值（用户确认移动端表现正常）。
+       桌面端在下方媒体查询里改为 55px，原因见那里的注释。 */
+    scroll-margin-top: 66px;
+    transition: background-color .35s ease;
+  }
+  .section-alt { background: var(--bg-alt); }
+  .section-inner { max-width: var(--max-width); margin: 0 auto; }
+
+  /* ============ 板块内的下滑引导箭头（仅装饰，不可点） ============ */
+  /* 「关于我」需要相对定位承载箭头 */
+  #about { position: relative; }
+
+  .section-scroll-hint {
+    display: none;           /* 移动端默认不显示 */
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-3);
+    font-size: 22px;
+    line-height: 1;
+    pointer-events: none;    /* 纯引导，不接收鼠标事件 */
+    animation: hintFloat 2.2s ease-in-out infinite;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-weight: var(--w-display);
+    letter-spacing: var(--track-display);
+    font-size: var(--h2-size);
+    line-height: 1.18;
+    margin-bottom: 14px;
+  }
+
+  .section-lead {
+    font-size: 18px;
+    color: var(--text-2);
+    max-width: 36em;
+    margin-bottom: 52px;
+  }
+
+  /* ============ 关于我 ============ */
+  .about-text {
+    font-size: 17px;
+    letter-spacing: -.01em;
+    line-height: 1.75;
+    max-width: 36em;
+  }
+  .about-text + .about-text { margin-top: 20px; }
+
+  /* ============ 基本信息（规格表） ============ */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--hairline);
+  }
+  .info-item {
+    display: grid;
+    grid-template-columns: 104px 1fr;
+    gap: 16px;
+    padding: 22px 8px;
+    border-bottom: 1px solid var(--hairline);
+    align-items: baseline;
+  }
+  .info-item:nth-child(odd) { border-right: 1px solid var(--hairline); padding-right: 32px; }
+  .info-item:nth-child(even) { padding-left: 32px; }
+  .info-item.wide { grid-column: 1 / -1; border-right: none; padding-right: 8px; }
+
+  .info-label { font-size: 13px; color: var(--text-3); font-weight: 500; }
+  .info-value {
+    font-family: var(--value-font);
+    font-size: 17.5px;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    word-break: break-word;
+  }
+  .info-value .sub {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 400;
+    color: var(--text-2);
+    margin-top: 3px;
+  }
+
+  /* ============ 时间线（教育经历） ============ */
+  .timeline {
+    max-width: 640px;
+    margin-left: 6px;
+    padding-left: 28px;
+    border-left: 2px solid var(--hairline-strong);
+  }
+  .t-item { position: relative; padding-bottom: 36px; }
+  .t-item:last-child { padding-bottom: 0; }
+
+  .t-dot {
+    position: absolute;
+    left: -35px;
+    top: 5px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--dot-ring);
+  }
+
+  .t-time { font-size: 13px; color: var(--text-3); font-weight: 500; }
+
+  .t-item h3 {
+    font-family: var(--font-display);
+    font-weight: var(--w-display);
+    letter-spacing: var(--track-display);
+    font-size: 20px;
+    margin: 4px 0 6px;
+  }
+  .t-desc { font-size: 15px; color: var(--text-2); line-height: 1.65; }
+
+  /* ============ 技能卡片与标签 ============ */
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--hairline-strong);
+    /* 大面卡片圆角：与照片墙共用 --radius-surface，保证三个主题一致
+       （不再复用按主题变化的 --radius-card：暖纸/暗色 16px、简白 22px）。 */
+    border-radius: var(--radius-surface);
+    padding: 34px 30px;
+    box-shadow: var(--shadow-rest);
+    transition: transform .25s ease, box-shadow .25s ease, background-color .35s ease;
+  }
+
+  .skill-icon { margin-bottom: 16px; line-height: 0; }
+  .skill-icon svg { width: 34px; height: 34px; display: block; fill: var(--accent); }
+  .skill-card h3 {
+    font-family: var(--font-display);
+    font-weight: var(--w-display);
+    letter-spacing: var(--track-display);
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+  .skill-card p { font-size: 15px; color: var(--text-2); line-height: 1.6; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+  .tag {
+    padding: 8px 18px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--hairline-strong);
+    font-size: 14.5px;
+    color: var(--text-2);
+    background: transparent;
+    transition: all .25s ease;
+  }
+
+  /* ============ 联系 ============ */
+  .contact-inner { text-align: center; }
+  .contact-inner .section-lead { margin-left: auto; margin-right: auto; }
+
+  .contact-links {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .contact-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    background: var(--card);
+    border: 1px solid var(--hairline-strong);
+    padding: 12px 24px;
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-rest);
+    transition: transform .2s ease, box-shadow .2s ease, background-color .35s ease;
+  }
+  .contact-chip .icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: currentColor;
+  }
+  /* ============ 页脚 ============ */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--hairline);
+    padding: 30px 22px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-3);
+    transition: background-color .35s ease;
+  }
+
+  /* ============ 悬停效果（仅指针设备；触屏不套用，避免悬停粘滞） ============ */
+  @media (hover: hover) {
+    .nav-links a:hover { color: var(--text); }
+    .avatar:hover {
+      transform: scale(1.06) rotate(-3deg);
+      box-shadow: var(--shadow-rest),
+                  0 0 0 6px var(--ring),
+                  0 12px 36px var(--glow);
+    }
+    .hero-cta:hover { background: var(--accent-2); transform: scale(1.03); }
+    .hero-cta-secondary:hover { color: var(--accent); background: var(--card); border-color: var(--accent); }
+    .skill-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+    .tag:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+      transform: translateY(-2px);
+    }
+    .contact-chip:hover { transform: translateY(-2px); box-shadow: 0 8px 24px var(--ring); }
+    .photo-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+    .photo-item:hover img { opacity: .92; }
+  }
+
+  /* ===== 桌面端跳转落点修正（仅 ≥641px；移动端按用户反馈「正常」，不动）=====
+     两个问题叠加，只在桌面端显形：
+     1) section 的 padding-top 是 104px（窄屏 76px），跳转后标题上方空白偏多（实测 h2Top=170）；
+     2) scroll-margin-top 是 66px，而固定导航实测仅 55px 高 —— 于是导航下沿还会露出 11px
+        的「上一块」内容，看起来像没对准（实测 photosTop=65.97，导航底边 55）。
+     改法：padding-top 对齐窄屏的 76px；scroll-margin-top 对齐导航高度 55px，
+     使目标区块的上边缘正好贴住导航下沿 —— 导航以下全部属于目标区块，上一块内容不可见。
+     实测（1600×900）：photosTop=54.97（导航底 55）、stripBelowNav=-0.03、h2Top=131。 */
+  @media (min-width: 641px) {
+    section {
+      padding: 76px 22px;
+      scroll-margin-top: 55px;
+    }
+  }
+
+  /* ============ 滚动渐入 ============ */
+  /* 景深入场：从「虚焦 + 略小 + 下移」收到清晰，标题 → 导语 → 内容块逐层 70ms 递进。
+     位移用独立的 translate / scale 属性，不用 transform：卡片自身有 transform 的悬停抬升，
+     属性分开才不会互相覆盖。
+     filter 只在入场这一瞬间存在（结束后回到 none），不给静止状态留滤镜层。
+     所有规则都挂在 html.js 上，脚本没跑时内容保持原生可见。 */
+  html.js .reveal > * {
+    opacity: 0;
+    translate: 0 28px;
+    scale: .97;
+    filter: blur(5px);
+    transition: opacity .8s cubic-bezier(.22, 1, .36, 1),
+                translate .8s cubic-bezier(.22, 1, .36, 1),
+                scale .8s cubic-bezier(.22, 1, .36, 1),
+                filter .8s cubic-bezier(.22, 1, .36, 1);
+  }
+  html.js .reveal > :nth-child(2) { transition-delay: 70ms; }
+  html.js .reveal > :nth-child(3) { transition-delay: 140ms; }
+  html.js .reveal > :nth-child(4) { transition-delay: 210ms; }
+  html.js .reveal.visible > * { opacity: 1; translate: 0 0; scale: 1; filter: none; }
+
+  /* 卡片网格：整块不做淡入、位移和模糊，只在 .visible 时立刻显形，
+     由每张卡片自己错峰 —— 两级同时动会叠成两倍的位移，反而糊成一团。
+     大面积的 grid 也不进滤镜，避免整块模糊带来的合成开销。 */
+  html.js .reveal > .photo-grid,
+  html.js .reveal > .skill-grid {
+    translate: none;
+    scale: none;
+    filter: none;
+    transition: none;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; translate: 0 18px; scale: .95; filter: blur(6px); }
+    to   { opacity: 1; translate: 0 0; scale: 1; filter: none; }
+  }
+  /* 这里用 animation 而不是 transition：不碰卡片原有的 transform 悬停过渡。
+     fill-mode: both 让延迟期间就停在起始帧，卡片不会先闪一下再进场。 */
+  html.js .reveal.visible .photo-item,
+  html.js .reveal.visible .skill-card { animation: cardIn .65s cubic-bezier(.22, 1, .36, 1) both; }
+  html.js .reveal.visible .photo-item:nth-child(1),
+  html.js .reveal.visible .skill-card:nth-child(1) { animation-delay: 140ms; }
+  html.js .reveal.visible .photo-item:nth-child(2),
+  html.js .reveal.visible .skill-card:nth-child(2) { animation-delay: 200ms; }
+  html.js .reveal.visible .photo-item:nth-child(3),
+  html.js .reveal.visible .skill-card:nth-child(3) { animation-delay: 260ms; }
+
+  /* ============ 外链与屏幕阅读器辅助 ============ */
+  .external-icon {
+    width: 13px;
+    height: 13px;
+    flex: none;
+    vertical-align: -2px;
+  }
+  .hero-cta .external-icon { width: 15px; height: 15px; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ============ 焦点可达性 ============ */
+  /* 只描边，不碰 border-radius：outline 会自动跟随元素自身的圆角，
+     胶囊按钮保持胶囊。早先这里写过 border-radius: 8px，本意是给描边收圆，
+     实际把 .hero-cta / .contact-chip / .lang-btn / .tt-opt 的胶囊一起掰成了圆角矩形。 */
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* ============ 移动端交互适配 ============ */
+  /* 去掉浏览器点按灰块；禁掉控件上的双击缩放 */
+  a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  /* 防长按选中按钮/胶囊上的文字 */
+  button, .tag, .contact-chip { -webkit-user-select: none; user-select: none; }
+
+  /* ============ 响应式 ============ */
+  /* 板块内下箭头仅在桌面端（≥641px）显示 */
+  @media (min-width: 641px) {
+    .section-scroll-hint { display: block; }
+  }
+
+  /* 新增第 7 个导航项后，中等宽度先折叠菜单；其他布局仍保留 640px 断点 */
+  @media (max-width: 900px) {
+    .hamburger { display: flex; }
+    .nav-links {
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      flex-direction: column;
+      gap: 0;
+      background: var(--nav-panel);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid var(--hairline-strong);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
+      opacity: 0;
+      transform: translateY(-10px);
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .35s cubic-bezier(.22, 1, .36, 1),
+                  transform .35s cubic-bezier(.22, 1, .36, 1),
+                  visibility 0s linear .35s;
+    }
+    .nav-links.open {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity .35s cubic-bezier(.22, 1, .36, 1),
+                  transform .35s cubic-bezier(.22, 1, .36, 1),
+                  visibility 0s;
+    }
+    .nav-links li {
+      border-top: 1px solid var(--hairline);
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity .3s ease, transform .3s ease;
+    }
+    .nav-links.open li { opacity: 1; transform: translateY(0); }
+    .nav-links.open li:nth-child(1) { transition-delay: .04s; }
+    .nav-links.open li:nth-child(2) { transition-delay: .08s; }
+    .nav-links.open li:nth-child(3) { transition-delay: .12s; }
+    .nav-links.open li:nth-child(4) { transition-delay: .16s; }
+    .nav-links.open li:nth-child(5) { transition-delay: .20s; }
+    .nav-links.open li:nth-child(6) { transition-delay: .24s; }
+    .nav-links.open li:nth-child(7) { transition-delay: .28s; }
+    /* 暗色下加深面板阴影，否则黑阴影在深底上不可见 */
+    [data-theme="dark"] .nav-links { box-shadow: 0 8px 24px rgba(0, 0, 0, .6); }
+    .nav-links a { display: block; padding: 14px 22px; font-size: 15px; }
+  }
+
+  @media (max-width: 640px) {
+    /* 主题切换器：收窄到单字宽度 */
+    .theme-toggle { --tt-w: 34px; }
+    /* 语言切换按钮：同步收窄 */
+    .lang-btn { height: 30px; min-width: 38px; padding: 0 9px; font-size: 12px; }
+    /* 藏掉原文字（暖纸/简白/暗色），改用 data-short 单字显示 */
+    .tt-opt { font-size: 0; padding: 4px 0; }
+    .tt-opt::before { content: attr(data-short); font-size: 11px; }
+    html[lang="en"] .tt-opt::before { font-size: 9px; }
+    /* 压缩导航内距，为切换器腾出空间 */
+    .nav-inner { padding: 0 16px; }
+    .nav-actions { gap: 8px; }
+
+    .hero { min-height: 88vh; padding: 120px 20px 70px; }
+    .hero-actions { flex-direction: column; }
+    .hero-actions .hero-cta { width: min(100%, 280px); }
+    .hero h1 { max-width: none; }
+    section { padding: 76px 20px; }
+    .info-grid { grid-template-columns: 1fr; }
+    .info-item:nth-child(odd) { border-right: none; padding-right: 8px; }
+    .info-item:nth-child(even) { padding-left: 8px; }
+    .info-item { grid-template-columns: 92px 1fr; }
+
+    /* 画廊：窄屏改两列，间距收紧 */
+    .photo-grid { columns: 2; column-gap: 14px; }
+    .photo-item { margin-bottom: 14px; }
+  }
+
+  /* ============ 点击爱心（JS 生成，跟随主题强调色） ============ */
+  .click-heart {
+    position: fixed;
+    left: 0; top: 0;
+    width: 10px; height: 10px;
+    background: var(--accent);
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%) rotate(45deg);
+    will-change: transform, opacity;
+  }
+  .click-heart::before,
+  .click-heart::after {
+    content: "";
+    position: absolute;
+    width: 100%; height: 100%;
+    background: inherit;
+    border-radius: 50%;
+  }
+  .click-heart::before { top: -50%; left: 0; }
+  .click-heart::after  { top: 0; left: -50%; }
+
+  /* ============ 摄影画廊（CSS columns 瀑布流，零 JS 布局） ============ */
+  .photo-grid { columns: 3; column-gap: 20px; }
+  .photo-item {
+    break-inside: avoid;
+    margin: 0 0 20px;
+    /* 用大面卡片变量，不再复用按主题变化的 --radius-card：
+       否则简白主题下照片墙是 22px、暖纸/暗色是 16px，三个主题圆角不一致。 */
+    border-radius: var(--radius-surface);
+    overflow: hidden;
+    border: 1px solid var(--hairline-strong);
+    background: var(--card);
+    box-shadow: var(--shadow-rest);
+    transition: transform .25s ease, box-shadow .25s ease, background-color .35s ease;
+  }
+  .photo-item img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+  /* 图片外层的链接：display:block 消掉行内元素的 baseline 空隙（本文件没有全局 img 规则兜底）。 */
+  .photo-link { display: block; border-radius: var(--radius-surface); }
+
+  /* 照片的焦点环：链接外面就是 .photo-item 的 overflow: hidden，
+     环画在链接上会被整圈裁掉 —— 键盘 Tab 到照片时看不到任何反馈。
+     支持 :has() 时改画在卡片上（与其它元素的环一致，且卡片不裁自己的 outline）；
+     不支持的浏览器退回「内嵌环」，至少是可见的。 */
+  .photo-link:focus-visible { outline-offset: -3px; }
+  @supports selector(.photo-item:has(:focus-visible)) {
+    .photo-link:focus-visible { outline: none; }
+    .photo-item:has(:focus-visible) {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+  }
+
+  /* ============ Lightbox ============ */
+  /* 遮罩是 fixed，会被布局视口裁在滚动条槽位左侧，那 15px 只能由画布自己补：
+     灯箱打开时把 html 底色临时调成「遮罩压在页面底色上」的混合值，
+     右侧才不会漏出一条亮边。与遮罩共用 .28s，开合时颜色一起变。 */
+  html { transition: background-color .28s ease; }
+  html.lb-open { background: #262626; background: color-mix(in srgb, #000 82%, var(--bg)); }
+
+  .lightbox {
+    position: fixed; inset: 0; z-index: 400;
+    display: flex; align-items: center; justify-content: center;
+    /* 顶部 84 = 关闭按钮安全区：18+44=62，再留 22 间距，保证任何视口高度下
+       图片顶边都不会侵入按钮区（移动端视口矮时尤其关键）；左右下 24 与原值一致 */
+    padding: 84px 24px 24px;
+    /* 铺满「窗口」而不是「布局视口」：fixed 元素的包含块比窗口窄一条滚动条的宽度，
+       单靠 100vw 在这里也拿不到那 15px（启用 scrollbar-gutter 后它等于布局视口）。
+       由脚本量出差值写进 --lb-gutter：遮罩右侧不漏白边，内容也正好在窗口里居中。 */
+    left: 0; right: auto; width: calc(100% + var(--lb-gutter, 0px));
+    /* auto 而不是 scroll：不超高时就不该占滚动条槽位。
+       早先用 scroll 常驻槽位抵消关闭滚动时的抖动，但那是页面级 scrollbar-gutter
+       的职责，两层补偿叠加反而把图片挤偏了 22.5px。 */
+    overflow-y: auto;
+    /* 容器自身不做透明度过渡：opacity < 1 会把整个子树压成一个合成层，
+       关闭按钮的圆角在首次合成时可能被按矩形裁剪（Chromium 已知现象）。
+       遮罩底色、背景模糊与淡入淡出全部下放到 ::before 与 .lightbox-img。 */
+    visibility: hidden; pointer-events: none;
+    transition: visibility 0s linear .28s;
+  }
+  /* 遮罩层（含背景模糊）独立成伪元素：圆角元素不再是它的后代 */
+  .lightbox::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: rgba(0, 0, 0, .82);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    opacity: 0; transition: opacity .28s ease;
+  }
+  .lightbox.open { visibility: visible; pointer-events: auto; transition: visibility 0s; }
+  .lightbox.open::before { opacity: 1; }
+  /* 图片与说明文字同容器：说明紧贴图片下方，永不重叠 */
+  .lightbox-figure {
+    display: flex; flex-direction: column;
+    align-items: center;
+    margin: 0; min-height: 0;
+    max-width: min(92vw, 1100px);
+    max-height: calc(100vh - 108px);
+    /* 明确浮在 .lightbox::before 模糊层之上，并让点击继续落在图片/遮罩上 */
+    position: relative; z-index: 1;
+  }
+  .lightbox-img {
+    max-width: 100%;
+    min-height: 0;
+    width: auto; height: auto;
+    display: block;
+    border-radius: 12px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, .5);
+    transform: scale(.94);
+    /* 图片必须有自己的透明度过渡：容器已不做透明度过渡，元素只会在 .28s 后被延迟生效的
+       visibility 一次性隐藏。若这里没有 opacity 过渡，关闭时图片会「原地不动」整整 .28s
+       （只剩 6% 缩放，基本看不出），再被瞬间抹掉 —— 即用户看到的「卡一下再消失」。 */
+    opacity: 0;
+    transition: transform .28s cubic-bezier(.22, 1, .36, 1), opacity .28s ease;
+    position: relative; z-index: 1;
+  }
+  .lightbox.open .lightbox-img { transform: scale(1); opacity: 1; }
+  .lightbox-close {
+    position: absolute; top: 18px; right: 18px;
+    z-index: 2;
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; line-height: 1;
+    color: var(--accent-contrast); background: var(--accent);
+    border: none; border-radius: 50%; /* 44×44 正方形 → 正圆，不再依赖可被主题覆盖的变量 */
+    cursor: pointer; box-shadow: var(--shadow-lift);
+    /* 显隐只用 visibility，绝不给按钮自身加 opacity：自身 opacity 会把它提升为独立合成层，
+       该内核首次合成时会丢弃圆角、按矩形裁剪 —— 这就是反复出现的「先方后圆」。
+       代价：按钮不做淡入淡出，随开关瞬间显隐（也因此不会在遮罩淡出后残留）。 */
+    visibility: hidden;
+  }
+  .lightbox.open .lightbox-close { visibility: visible; }
+  /* 全局的 `a:focus-visible, button:focus-visible` 会给按钮加
+     `outline: 3px solid var(--accent)` + `outline-offset: 3px`。
+     本按钮的背景色本身就是 var(--accent)，两者同色 → 按钮外面会再套一圈
+     同色空心环、中间还夹 3px 遮罩，即「圆外一圈边框」。
+     open() 会主动 focus() 本按钮，所以每次打开必然命中。
+     这里覆盖掉描边；border-radius 的锁死保留 —— 全局规则已不再改圆角，
+     但正圆是这个按钮的硬需求，留一行防回归。 */
+  button.lightbox-close,
+  button.lightbox-close:focus,
+  button.lightbox-close:focus-visible {
+    border-radius: 50%;
+    outline: none;
+  }
+  .lightbox-caption {
+    flex: 0 0 auto;
+    margin-top: 14px;
+    text-align: center; font-size: 14px;
+    color: rgba(255, 255, 255, .85);
+    pointer-events: none;
+    /* 与关闭按钮同理：图注也不给它自身 opacity，改用 visibility 显隐 */
+    visibility: hidden;
+  }
+  .lightbox.open .lightbox-caption { visibility: visible; }
+  .lightbox-caption:empty { display: none; }
+
+  /* ============ 减少动态偏好 ============ */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation: none !important; transition: none !important; }
+    /* 动效全关了，隐藏态必须一并撤销，否则内容永远停在透明 + 模糊 */
+    html.js .reveal > * { opacity: 1; translate: none; scale: none; filter: none; }
+  }

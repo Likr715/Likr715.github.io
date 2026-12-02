@@ -1,5 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import LangToggle from '../components/LangToggle';
+import ThemeToggle from '../components/ThemeToggle';
 ---
 
 <SiteLayout>
@@ -17,13 +19,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       <li><a href="#contact" data-i18n="nav.contact">联系</a></li>
     </ul>
     <div class="nav-actions">
-      <button type="button" class="lang-btn" id="langBtn" aria-label="Switch to English">EN</button>
-      <div class="theme-toggle" role="group" aria-label="外观主题切换">
-        <span class="tt-thumb" aria-hidden="true"></span>
-        <button type="button" class="tt-opt active" data-set="apple" data-short="白" data-short-zh="白" data-short-en="Light" data-i18n="theme.light" aria-label="简白主题" aria-pressed="true">简白</button>
-        <button type="button" class="tt-opt" data-set="claude" data-short="纸" data-short-zh="纸" data-short-en="Paper" data-i18n="theme.paper" aria-label="暖纸主题" aria-pressed="false">暖纸</button>
-        <button type="button" class="tt-opt" data-set="dark" data-short="暗" data-short-zh="暗" data-short-en="Dark" data-i18n="theme.dark" aria-label="暗色主题" aria-pressed="false">暗色</button>
-      </div>
+      <LangToggle client:load />
+      <ThemeToggle client:load />
       <button class="hamburger" id="hamburger" aria-label="打开菜单" aria-expanded="false" aria-controls="navMenu">
         <span></span><span></span><span></span>
       </button>

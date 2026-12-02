@@ -8,6 +8,21 @@ import '../styles/site.css';
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script is:inline>
+  /* 首屏恢复主题与语言：必须早于样式表与正文绘制，避免闪烁。
+     与旧版一致，非法值一律回落到默认。 */
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('intro-theme'); } catch (e) {}
+    if (theme !== 'apple' && theme !== 'claude' && theme !== 'dark') theme = 'apple';
+    document.documentElement.setAttribute('data-theme', theme);
+
+    var lang = null;
+    try { lang = localStorage.getItem('intro-lang'); } catch (e) {}
+    if (lang !== 'zh' && lang !== 'en') lang = 'zh';
+    document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
+  })();
+</script>
 <title>黎同学 · 个人介绍</title>
 <!-- ===== SEO / 分享元信息 ===== -->
 <meta name="description" content="黎同学的个人主页 —— 汕头大学 2026 级生物医学工程在读，喜欢科技、摄影与运动，记录一点日常与想法。">
@@ -25,5 +40,13 @@ import '../styles/site.css';
 </head>
 <body>
 <slot />
+
+<script>
+  import { initLang } from '../scripts/lang';
+  import { initHero } from '../scripts/hero';
+
+  initLang();
+  initHero();
+</script>
 </body>
 </html>

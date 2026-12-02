@@ -978,9 +978,21 @@
     transition: transform .25s ease, box-shadow .25s ease, background-color .35s ease;
   }
   .photo-item img { display: block; width: 100%; height: auto; cursor: zoom-in; }
-  /* 图片外层的链接：display:block 消掉行内元素的 baseline 空隙（本文件没有全局 img 规则兜底）；
-     圆角与卡片一致，焦点环才会贴着卡片，而不是在外面画一个直角方框。 */
+  /* 图片外层的链接：display:block 消掉行内元素的 baseline 空隙（本文件没有全局 img 规则兜底）。 */
   .photo-link { display: block; border-radius: var(--radius-surface); }
+
+  /* 照片的焦点环：链接外面就是 .photo-item 的 overflow: hidden，
+     环画在链接上会被整圈裁掉 —— 键盘 Tab 到照片时看不到任何反馈。
+     支持 :has() 时改画在卡片上（与其它元素的环一致，且卡片不裁自己的 outline）；
+     不支持的浏览器退回「内嵌环」，至少是可见的。 */
+  .photo-link:focus-visible { outline-offset: -3px; }
+  @supports selector(.photo-item:has(:focus-visible)) {
+    .photo-link:focus-visible { outline: none; }
+    .photo-item:has(:focus-visible) {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+  }
 
   /* ============ Lightbox ============ */
   .lightbox {

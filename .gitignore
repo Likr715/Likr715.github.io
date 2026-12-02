@@ -1,5 +1,6 @@
 # 排除工作区元数据，不发布到 Pages
 .workbuddy/
+.zcode/
 
 # 系统文件
 Thumbs.db

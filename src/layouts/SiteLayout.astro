@@ -12,6 +12,9 @@ import '../styles/site.css';
   /* 首屏恢复主题与语言：必须早于样式表与正文绘制，避免闪烁。
      与旧版一致，非法值一律回落到默认。 */
   (function () {
+    /* 渐进增强的总开关：.reveal 的初始隐藏只挂在 html.js 上 */
+    document.documentElement.classList.add('js');
+
     var theme = null;
     try { theme = localStorage.getItem('intro-theme'); } catch (e) {}
     if (theme !== 'apple' && theme !== 'claude' && theme !== 'dark') theme = 'apple';
@@ -44,9 +47,17 @@ import '../styles/site.css';
 <script>
   import { initLang } from '../scripts/lang';
   import { initHero } from '../scripts/hero';
+  import { initReveal } from '../scripts/reveal';
+  import { initNav } from '../scripts/nav';
+  import { initHearts } from '../scripts/hearts';
+  import { initFooter } from '../scripts/footer';
 
   initLang();
   initHero();
+  initReveal();
+  initNav();
+  initHearts();
+  initFooter();
 </script>
 </body>
 </html>

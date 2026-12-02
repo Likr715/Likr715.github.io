@@ -38,20 +38,6 @@ function render(lang: Lang): void {
     if (key && I18N[key]) img.alt = I18N[key][lang];
   });
 
-  const box = el<HTMLElement>('#lightbox');
-  if (box) box.setAttribute('aria-label', I18N['lightbox.label'][lang]);
-
-  const closeBtn = el<HTMLElement>('#lightboxClose');
-  if (closeBtn) closeBtn.setAttribute('aria-label', I18N['lightbox.close'][lang]);
-
-  /* 灯箱开着时同步图注 */
-  const lightboxImg = el<HTMLImageElement>('#lightboxImg');
-  const caption = el<HTMLElement>('#lightboxCaption');
-  if (lightboxImg && caption && box && box.classList.contains('open')) {
-    const key = lightboxImg.getAttribute('data-title-key');
-    caption.textContent = key && I18N[key] ? I18N[key][lang] : '';
-  }
-
   const hamburger = el<HTMLElement>('#hamburger');
   if (hamburger) {
     const open = hamburger.classList.contains('open');

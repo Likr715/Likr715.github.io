@@ -2,6 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import LangToggle from '../components/LangToggle';
 import ThemeToggle from '../components/ThemeToggle';
+import PhotoLightbox from '../components/PhotoLightbox';
 ---
 
 <SiteLayout>
@@ -227,12 +228,5 @@ import ThemeToggle from '../components/ThemeToggle';
 </div>
 
 <!-- ================= 图片放大 Lightbox ================= -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true"
-     aria-label="图片预览" aria-hidden="true">
-  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭">×</button>
-  <figure class="lightbox-figure">
-    <img class="lightbox-img" id="lightboxImg" alt="">
-    <figcaption class="lightbox-caption" id="lightboxCaption"></figcaption>
-  </figure>
-</div>
+<PhotoLightbox client:load />
 </SiteLayout>
